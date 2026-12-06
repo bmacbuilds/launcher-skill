@@ -1,6 +1,6 @@
 # Launcher
 
-**Your Product Hunt launch team, weeks before launch day: the launchers to know, the plan and the page, each on your yes.** Free and open source, for Claude and ChatGPT. Version 0.6.0.
+**Your Product Hunt launch team, weeks before launch day: the launchers to know, the plan and the page, each on your yes.** Free and open source, for Claude and ChatGPT. Version 0.6.1.
 
 No sign-up, no install and nothing sent to us.
 
@@ -10,9 +10,9 @@ any AI can read a command's own instructions from its link.
 <!-- directory:start (written by scripts/sync.py) -->
 | What it does | Ask for | Command | Its instructions |
 | --- | --- | --- | --- |
-| **Launchers list** | Find launchers to connect with | `/launcher-people` | [people](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.0/launcher-people/SKILL.md) |
-| **Launch plan** | Plan my launch | `/launcher-plan` | [plan](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.0/launcher-plan/SKILL.md) |
-| **Launch kit** | Make my launch kit | `/launcher-kit` | [kit](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.0/launcher-kit/SKILL.md) |
+| **Launchers list** | Find launchers to connect with | `/launcher-people` | [people](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.1/launcher-people/SKILL.md) |
+| **Launch plan** | Plan my launch | `/launcher-plan` | [plan](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.1/launcher-plan/SKILL.md) |
+| **Launch kit** | Make my launch kit | `/launcher-kit` | [kit](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.1/launcher-kit/SKILL.md) |
 <!-- directory:end -->
 
 ## Connect Product Hunt
@@ -58,25 +58,25 @@ Then type `/launcher`. If another skill already uses that name, type `/launcher:
 **Mac or Linux.** Paste this into Terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.1/install.sh | bash
 ```
 
 **Windows.** Paste this into PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.0/install.ps1 -OutFile "$env:TEMP\launcher-install.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\launcher-install.ps1"
+irm https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.1/install.ps1 -OutFile "$env:TEMP\launcher-install.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\launcher-install.ps1"
 ```
 
-You can read the [Mac and Linux installer](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.0/install.sh) or the
-[Windows installer](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.0/install.ps1) first. Each adds Launcher's own folders to
+You can read the [Mac and Linux installer](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.1/install.sh) or the
+[Windows installer](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.1/install.ps1) first. Each adds Launcher's own folders to
 your Claude Code skills and changes nothing else, and never replaces a skill that is not Launcher without asking you.
 
 Then open Claude Code and type `/launcher`.
 
-**Update** to this version, 0.6.0 (Mac or Linux):
+**Update** to this version, 0.6.1 (Mac or Linux):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.0/install.sh | bash -s -- --update
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.1/install.sh | bash -s -- --update
 ```
 
 On Windows, add ` -Update` to the end of the Windows install line.
@@ -84,7 +84,7 @@ On Windows, add ` -Update` to the end of the Windows install line.
 **Another skill already uses `/launcher`?** Install Launcher as `/bmac-launcher` instead:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.0/install.sh | bash -s -- --name bmac-launcher
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.1/install.sh | bash -s -- --name bmac-launcher
 ```
 
 On Windows, add ` -Name bmac-launcher` to the end of the Windows install line.
@@ -92,10 +92,10 @@ On Windows, add ` -Name bmac-launcher` to the end of the Windows install line.
 **Remove it.** Nothing you made with it is ever touched.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.0/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.1/uninstall.sh | bash
 ```
 
-On Windows, run [uninstall.ps1](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.0/uninstall.ps1) the same way as the installer.
+On Windows, run [uninstall.ps1](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.1/uninstall.ps1) the same way as the installer.
 
 </details>
 
@@ -116,9 +116,13 @@ To use it in one project only, copy the same folders into that project's `.claud
 <details>
 <summary><b>Keep it in the Claude app</b></summary>
 
-Ask Claude to save Launcher as a skill. It saves the main instructions to your Claude account, and they read every
-other file from their own release. A saved copy does not update itself: to update it, ask Claude to save it again from
-this page. To remove it, delete it in Claude's skill settings.
+Claude can't save a skill to your account from a chat, so you add it yourself, once:
+
+1. Download [launcher.zip](https://github.com/bmacbuilds/launcher-skill/releases/download/v0.6.1/launcher.zip).
+2. In Claude, open **Customize → Skills → Upload** and choose that file.
+
+To update it, download the newest launcher.zip and upload it again. To remove it, delete it in Claude's skill
+settings.
 
 </details>
 
@@ -148,7 +152,7 @@ this page. To remove it, delete it in Claude's skill settings.
 
 ## Free and open source
 
-Built by **[Brian MacDonald](https://github.com/bmacbuilds)**. [MIT license](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.0/LICENSE) · [Third-party notices](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.0/NOTICE)
+Built by **[Brian MacDonald](https://github.com/bmacbuilds)**. [MIT license](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.1/LICENSE) · [Third-party notices](https://github.com/bmacbuilds/launcher-skill/blob/v0.6.1/NOTICE)
 
 Launcher is free. Any usage limits or plan requirements are those of the AI app you use. This project is not
 affiliated with Anthropic or OpenAI; Claude and ChatGPT are trademarks of their owners.

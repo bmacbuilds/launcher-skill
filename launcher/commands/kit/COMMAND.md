@@ -16,7 +16,8 @@ description: >-
 Read the **Brief** in `launcher/launch.md` first. If there is none, write a short one with `/launcher-plan` before
 anything here: every line of the kit comes from the brief and their own pages, never from invention.
 
-Give them the whole kit in one reply, in the order below, then improve any part they point at. End that reply with
+If the **Brief** has no story yet ("What happened that made you build this?"), that is the only question you ask
+before the kit. Then give them the whole kit in one reply, in the order below, then improve any part they point at. End that reply with
 one question only, the tagline to keep first; the landing page address and anything else come one at a time after. Each part says where
 its facts came from when it is not obvious.
 
