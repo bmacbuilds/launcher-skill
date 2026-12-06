@@ -1,2 +1,24 @@
-# launcher-skill
-Launcher: your Product Hunt launch team, weeks before launch day. A free skill for Claude and ChatGPT.
+# Launcher
+
+Your Product Hunt launch team, weeks before launch day: the launchers to know, the plan and the page, each on your yes.
+This version does one job, preparing a Product Hunt launch; later versions aim to launch anything.
+
+Part of the Ownbox Free Skills Library: https://www.ownbox.io/free-skills
+
+**First, connect Product Hunt** (free, one minute, no key): it is how Launcher finds the launchers.
+[Add to Claude](https://claude.com/marketplace/connectors/product-hunt) ·
+[Add to ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6af3cf4a66f88191a85850f12e044517) ·
+[Claude Code and other apps](MORE.md#connect-product-hunt)
+
+## What would you like to do?
+
+1. **Find Product Hunt launchers to connect with.** Makers who launched in your space this month, with their links, as a spreadsheet.
+2. **Plan my Product Hunt launch.** Four weeks of outreach, dated back from your launch day.
+3. **Write my Product Hunt page.** Name, tagline, description, first comment, within every limit.
+4. **Show me what Launcher can do.**
+
+Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.0/launcher/SKILL.md
+
+**What it sends:** nothing to us. Launcher has no server, no account, no analytics and no tracking.
+
+Free and open source, by Brian MacDonald. Everything else, and how to install it in Claude Code: [MORE.md](MORE.md).

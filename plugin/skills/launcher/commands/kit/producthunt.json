@@ -1,0 +1,90 @@
+{
+  "platform": "Product Hunt",
+  "checked": "2026-12-05",
+  "note": "The limits Launcher holds a listing to, read from Product Hunt's own help pages and its connector's composer limits on 2026-12-05. With their Product Hunt connector, read the live limits (get_launch_context) instead: they can change, and what Product Hunt says today wins.",
+  "fields": {
+    "name": {
+      "label": "Name",
+      "max_chars": 40
+    },
+    "tagline": {
+      "label": "Tagline",
+      "max_chars": 60
+    },
+    "description": {
+      "label": "Description",
+      "max_chars": 500
+    },
+    "topics": {
+      "label": "Topics",
+      "max_items": 3
+    },
+    "first_comment": {
+      "label": "First comment",
+      "max_chars": 5000,
+      "optional": true
+    },
+    "promo_text": {
+      "label": "Promo text",
+      "max_chars": 25,
+      "optional": true
+    },
+    "promo_code": {
+      "label": "Promo code",
+      "max_chars": 15,
+      "optional": true
+    }
+  },
+  "media": {
+    "logo": "240x240 px recommended; JPG, PNG or GIF, up to 2 MB. A GIF plays only on hover, so its first frame must work alone.",
+    "gallery": "1270x760 px recommended; at least 1 image, 3 or more recommended.",
+    "video": "Optional but recommended, added by link. It does not need to be polished.",
+    "demo": "Optional: a clickable walkthrough, added by link."
+  },
+  "launch_day_starts": "12:01 AM Pacific",
+  "launch_day_ends": "11:59 PM Pacific",
+  "schedule_ahead_days": 30,
+  "sources": {
+    "build your product page": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+    "during and after your launch": "https://help.producthunt.com/en/articles/17734397-6-what-to-do-during-and-after-your-launch",
+    "relaunching": "https://help.producthunt.com/en/articles/484934-can-i-relaunch-my-product"
+  },
+  "rules": [
+    {
+      "rule": "Ask for feedback, never for upvotes. \"Please upvote!\" breaks Product Hunt's rules.",
+      "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+      "checked": "2026-12-06"
+    },
+    {
+      "rule": "The maker's first comment (up to 5,000 characters) is posted and pinned at the top of the discussion when the launch goes live.",
+      "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+      "checked": "2026-12-06"
+    },
+    {
+      "rule": "\"I made this\": you are the hunter and one of the makers. \"I'm hunting it\": you post someone else's product and are the hunter only.",
+      "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+      "checked": "2026-12-06"
+    },
+    {
+      "rule": "A draft stays unpublished; a launch can be scheduled up to 30 days ahead. Launch day runs from 12:01 AM to 11:59 PM Pacific.",
+      "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+      "checked": "2026-12-06"
+    },
+    {
+      "rule": "The leaderboard's ranking is not fully disclosed, and suspicious activity can be removed.",
+      "source": "https://help.producthunt.com/en/articles/17734397-6-what-to-do-during-and-after-your-launch",
+      "checked": "2026-12-06"
+    },
+    {
+      "rule": "On launch day, answer every comment you can and split the day with your team; after it, keep replying, follow up with interested people and measure against your goals.",
+      "source": "https://help.producthunt.com/en/articles/17734397-6-what-to-do-during-and-after-your-launch",
+      "checked": "2026-12-06"
+    },
+    {
+      "rule": "Badges for your website come from the launch dashboard; an award such as Product of the Day comes with a badge by email.",
+      "source": "https://help.producthunt.com/en/articles/17734397-6-what-to-do-during-and-after-your-launch",
+      "checked": "2026-12-06"
+    }
+  ],
+  "rules_reread_after_days": 30
+}

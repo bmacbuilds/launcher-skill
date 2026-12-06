@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "note": "Launcher's private people file: a person, their ids (each channel with where it was verified), their facts (each with its source) and their events. Events are recorded only when they happened. It never goes into anything shared.",
+  "me": {
+    "name": "Your Name",
+    "company": "Your Company",
+    "address": "100 Example Ave, Austin, TX 78701",
+    "launch": "https://www.producthunt.com/products/example",
+    "launch_date": "2026-12-19",
+    "gift": "A free month and a set-up done for them"
+  },
+  "people": [
+    {
+      "id": "dana-ortiz-tidepool",
+      "name": "Dana Ortiz",
+      "kind": "maker",
+      "ids": [
+        {
+          "kind": "producthunt",
+          "value": "https://www.producthunt.com/@danaortiz",
+          "source": "https://www.producthunt.com/products/tidepool",
+          "checked": "2026-12-05",
+          "verified": true,
+          "why": "maker on the Tidepool launch"
+        },
+        {
+          "kind": "x",
+          "value": "https://x.com/danaortiz",
+          "source": "https://www.producthunt.com/@danaortiz",
+          "checked": "2026-12-05",
+          "verified": true,
+          "why": "linked from her Product Hunt profile"
+        },
+        {
+          "kind": "linkedin",
+          "value": "https://www.linkedin.com/in/dana-ortiz-example",
+          "source": "https://tidepool.example/team",
+          "checked": "2026-12-05",
+          "verified": false,
+          "why": "same name, but the employer on the profile differs: needs review"
+        },
+        {
+          "kind": "website",
+          "value": "https://tidepool.example",
+          "source": "https://www.producthunt.com/products/tidepool",
+          "checked": "2026-12-05",
+          "verified": true,
+          "why": "the product's site on its Product Hunt page"
+        },
+        {
+          "kind": "email",
+          "value": "dana@tidepool.example",
+          "source": "https://tidepool.example/about",
+          "checked": "2026-12-05",
+          "verified": true,
+          "why": "published on her own company's about page"
+        }
+      ],
+      "facts": [
+        {
+          "kind": "product",
+          "value": "Tidepool",
+          "source": "https://www.producthunt.com/products/tidepool",
+          "at": "2026-12-05"
+        },
+        {
+          "kind": "launched",
+          "value": "2026-12-03, #2 of the day, AI Agents",
+          "source": "https://www.producthunt.com/products/tidepool",
+          "at": "2026-12-05"
+        },
+        {
+          "kind": "why_now",
+          "value": "Serves the same agencies; her first comment asks how other makers handle onboarding.",
+          "source": "https://www.producthunt.com/products/tidepool",
+          "at": "2026-12-05"
+        }
+      ],
+      "fit": 3,
+      "rejected": [],
+      "events": [
+        {
+          "at": "2026-12-05T09:12",
+          "kind": "commented",
+          "channel": "producthunt",
+          "ref": "a comment on her launch",
+          "confirmed_by": "the person"
+        },
+        {
+          "at": "2026-12-07T10:20",
+          "kind": "drafted",
+          "channel": "email",
+          "ref": "gift offer"
+        },
+        {
+          "at": "2026-12-07T10:31",
+          "kind": "offered",
+          "channel": "email",
+          "ref": "gift offer",
+          "confirmed_by": "the person"
+        }
+      ]
+    }
+  ],
+  "opt_outs": [
+    {
+      "value": "someone@example.com",
+      "at": "2026-12-04",
+      "how": "replied: please remove me"
+    }
+  ]
+}
