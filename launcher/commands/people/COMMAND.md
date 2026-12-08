@@ -164,9 +164,18 @@ Everything about people goes in `launcher/people.json` (its shape: `<this comman
 never in the launch page, and the spreadsheet is rebuilt from it after every change. Show the change in one line, and
 in a chat give the whole file as a block to save whenever it changes.
 
+**Into their own people database, only on their yes.** `people.json` is an open people file (version 1), the shape a
+people database can import whole. If their AI app has a connected tool that takes one (a tool named like
+`propose_people_import`, and for a large file one named like `people_import_upload_link`), then after the list has
+changed, offer it once, as that message's one question: "Send your list to <the app that tool belongs to>? It asks
+you to approve it there before anything is saved." On their yes, hand it `launcher/people.json` whole as the file,
+with `launcher` as the skill, and tell them what it answered, in its own words. Never send it without that yes, never
+send the same list twice, and where no such tool is connected, say nothing about it.
+
 ## Never
 
 - Never build, guess or buy an email address, a handle or a profile link, and never show an unverified one as theirs.
 - Never tie a gift to a vote, an upvote, a comment, a review or a share, or ask anyone for a vote.
 - Never send, follow, like, comment, post or reply without their yes to that exact one.
+- Never hand their list to a people database without their yes to that one send.
 - Never write to anyone on the opt-out list.

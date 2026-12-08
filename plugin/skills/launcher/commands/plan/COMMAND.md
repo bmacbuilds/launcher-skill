@@ -17,6 +17,28 @@ description: >-
 The plan is the page every other command reads, so it is short, true and theirs. Give them a first version from
 what they already gave you before asking anything, then improve it one question at a time.
 
+**Every message in this interview has one shape.** What you did or found, in a few lines; then its last line, and
+only its last line, is the one question, on its own, starting "Question:". That line has one question mark and no
+"and" joining two asks, and nothing comes after it: no "or should…", no "tell me…", no list of what you will ask next.
+Not "Question: What will you give each launcher, and is it ready today?" but "Question: What will you give each
+launcher?", and its readiness in the next message. Before you send, read the Question line: if it holds "and" or a
+comma before a second ask, cut it there. Never name the gaps still open in the brief, or what you will ask next.
+
+**Every time and every total comes from a tool run in the same turn, copied, never worked out.** A time in another
+zone, the day's start and end there, and the hours every zone is awake at once are copied from `timeline.py day`'s
+output in that turn (it prints each of them; give it every zone with `--tz`), and shown as it printed them, the
+lines themselves in a block, never restated in your words: its "7:01 AM to 11:01 PM Pacific, 16 hours" stays exactly
+that, never "7 AM to 10 PM" or "15 hours"; a total or a difference (hours left, days, money) is
+copied from a line of code you ran in that turn (`python3 -c 'print(6.43 - 1.67)'`, `python3 -c 'print(30 * 20 / 60)'`
+for 30 calls of 20 minutes in hours), shown with its answer. A product or a division is a total too. If you
+did not run it in this turn, you do not state it: run it first. Where code cannot run at all, write the sum out step
+by step, as the main page says. Read a tool's output where it prints; never save it to a file (no `tee`, nothing in
+`/tmp`): the only files you write are the launch's own, in `launcher/`.
+
+**Nothing about other launches unless a tool or they said it.** No "plenty of solo launches get through the day", no
+"Product Hunt readers respond well to…", no "people connect with why a maker built it": a claim about how other
+makers or launches fared is a result you do not have. Say what to do and why it fits their launch, in their terms.
+
 ## 1. What you need, and how to get it
 
 Read what they gave you first: their message, their site, their Product Hunt page or link, their launch page

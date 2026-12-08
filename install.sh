@@ -14,7 +14,7 @@ set -euo pipefail
 
 NAME="launcher"
 FALLBACK="bmac-launcher"
-RELEASE_URL="${LAUNCHER_RELEASE_URL:-https://github.com/bmacbuilds/launcher-skill/archive/refs/tags/v0.6.1.tar.gz}"
+RELEASE_URL="${LAUNCHER_RELEASE_URL:-https://github.com/bmacbuilds/launcher-skill/archive/refs/tags/v0.6.3.tar.gz}"
 MARKER=".launcher-install"
 COMMANDS="people plan kit"   # written by scripts/sync.py from skill.json
 FROM="" UPDATE=0 REPLACE=0 ASSUME_YES=0

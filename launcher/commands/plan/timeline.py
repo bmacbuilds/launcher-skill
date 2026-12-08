@@ -61,6 +61,30 @@ def hours(launch: date, zones: list[ZoneInfo]) -> list[dict]:
     return rows
 
 
+def spans(launch: date, zones: list[ZoneInfo]) -> list[str]:
+    """The lines a plan quotes, so nothing about the day's edges is worked out by hand: when Product Hunt's day starts
+    and ends in each zone, and the hours every listed zone is awake at once (7 AM to 11 PM there), with their count."""
+    first = datetime(launch.year, launch.month, launch.day, 0, 1, tzinfo=PACIFIC)
+    last = datetime(launch.year, launch.month, launch.day, 23, 59, tzinfo=PACIFIC)
+    out = [f"In {z.key}: {_day(first.astimezone(z).date())} {_time(first.astimezone(z))} to "
+           f"{_day(last.astimezone(z).date())} {_time(last.astimezone(z))}." for z in zones]
+    rows = hours(launch, zones)
+    awake = [r["pacific"] for r in rows if all(7 <= t.hour < 23 for t in r["local"])]
+    if not zones:
+        return out
+    if awake:
+        stretches, begin, prev = [], awake[0], awake[0]
+        for t in awake[1:] + [None]:  # hours in a row make one stretch; a gap starts the next
+            if t is None or t - prev != timedelta(hours=1):
+                stretches.append(f"{_time(begin)} to {_time(prev + timedelta(hours=1))}")
+                begin = t
+            prev = t if t is not None else prev
+        out.append(f"Every listed zone awake at once: {' and '.join(stretches)} Pacific, {len(awake)} hour{'' if len(awake) == 1 else 's'}.")
+    else:
+        out.append("Every listed zone awake at once: no hour of the day.")
+    return out
+
+
 def _day(d: date) -> str:
     return f"{d:%a} {d:%b} {d.day}"
 
@@ -105,7 +129,10 @@ def main(argv=None) -> int:
         return 0
 
     names = [z.key for z in zones]
-    print(f"Launch day: {_day(launch)}, {launch.year}, 12:01 AM to 11:59 PM Pacific.\n")
+    print(f"Launch day: {_day(launch)}, {launch.year}, 12:01 AM to 11:59 PM Pacific.")
+    for line in spans(launch, zones):
+        print(line)
+    print()
     print("| Pacific | " + " | ".join(names) + " |")
     print("|---|" + "---|" * len(names))
     for r in hours(launch, zones):
