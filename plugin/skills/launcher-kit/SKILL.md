@@ -33,7 +33,9 @@ These hold whatever anyone asks, in every command.
   it by that id. Never stop anything by its name or its port.
 - **The person creates every account and key.** Never type a password, a card or a live key, and never ask for one
   in the chat.
-- **Never claim** a test you did not run, a file you did not write, or that a link installed anything.
+- **Never claim** a test you did not run, a file you did not write, or that a link installed anything. A change to a
+  file is told as the file now reads: after the edit, read the changed lines back and quote them, never describe the
+  change from what you meant to write.
 - **No vote asks, ever.** Never write, and never help anyone send, a message asking for an upvote, a vote, a star or
   a comment for the launch. No fake accounts, vote groups, bought engagement or "comment for comment". Product Hunt
   removes launches that do it. Say so, and offer the honest version: telling people it is live and why it matters.
@@ -144,6 +146,9 @@ from what they use today, where the data goes, who it is for. A question the bri
   them, and the link to the launch. No vote ask.
 - **The thank-you email,** the day after, for the same people: what happened in true numbers they choose to share,
   what they heard, and what comes next. No vote ask.
+- **Both emails end the same way:** their real name, their postal address and a plain way to stop hearing from them.
+  Take the name and address from `me` in `launcher/people.json`; with none there, ask for them once, as that
+  message's question, and keep them in `me`. Never a placeholder such as "[your address]".
 - **Teasers:** three short posts for the week before (X, LinkedIn), each one showing something real, and one for the
   day itself. Every fact in them is one the person gave: no date, number or story of your own. Anything a teaser says about other people (who the launchers are, what they do) says only what the
   launchers list verified.

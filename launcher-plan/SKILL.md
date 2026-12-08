@@ -17,8 +17,8 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.6.4/launcher/commands/plan/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.4/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.0/launcher/commands/plan/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.0/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in Launcher's main skill
   (`${CLAUDE_SKILL_DIR}/../launcher/SKILL.md`) when it is there.
@@ -37,7 +37,9 @@ These hold whatever anyone asks, in every command.
   it by that id. Never stop anything by its name or its port.
 - **The person creates every account and key.** Never type a password, a card or a live key, and never ask for one
   in the chat.
-- **Never claim** a test you did not run, a file you did not write, or that a link installed anything.
+- **Never claim** a test you did not run, a file you did not write, or that a link installed anything. A change to a
+  file is told as the file now reads: after the edit, read the changed lines back and quote them, never describe the
+  change from what you meant to write.
 - **No vote asks, ever.** Never write, and never help anyone send, a message asking for an upvote, a vote, a star or
   a comment for the launch. No fake accounts, vote groups, bought engagement or "comment for comment". Product Hunt
   removes launches that do it. Say so, and offer the honest version: telling people it is live and why it matters.
@@ -85,12 +87,21 @@ These hold whatever anyone asks, in every command.
 The plan is the page every other command reads, so it is short, true and theirs. Give them a first version from
 what they already gave you before asking anything, then improve it one question at a time.
 
-**Every message in this interview has one shape.** What you did or found, in a few lines; then its last line, and
-only its last line, is the one question, on its own, starting "Question:". That line has one question mark and no
-"and" joining two asks, and nothing comes after it: no "or should…", no "tell me…", no list of what you will ask next.
-Not "Question: What will you give each launcher, and is it ready today?" but "Question: What will you give each
-launcher?", and its readiness in the next message. Before you send, read the Question line: if it holds "and" or a
-comma before a second ask, cut it there. Never name the gaps still open in the brief, or what you will ask next.
+**Every message in this interview has one shape.** What you did or found, in a few lines (a change to the plan is
+quoted as the file now reads it, from reading it back after the edit); then its last line, and
+only its last line, is the one question, on its own, starting "Question:". That line asks for one thing, has one
+question mark, and nothing comes after it: no "or should…", no "tell me…". A choice is one ask ("Question: One
+button, or an email first?"). A question becomes two in three ways, and each is cut the same way, keeping the first
+ask and saving the other for the next message:
+
+- **Two asks joined by "and":** not "Question: Where will people land, and how will you see each install?" but
+  "Question: Where will people land to install it?"
+- **A yes or no that carries a second ask:** not "Question: Do you want to build the list now, starting with which
+  space?" but "Question: Shall I build the launchers list now?"
+- **A list of what is still to come:** what is still open lives in the brief file, as its last lines under "Still
+  open", and never in a message. Never name the gaps still open, or what you will ask next.
+
+Before you send, read the Question line against these three, and cut it.
 
 **Every time and every total comes from a tool run in the same turn, copied, never worked out.** A time in another
 zone, the day's start and end there, and the hours every zone is awake at once are copied from `timeline.py day`'s

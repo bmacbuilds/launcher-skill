@@ -13,11 +13,12 @@ Part of the Ownbox Free Skills Library: https://www.ownbox.io/free-skills
 ## What would you like to do?
 
 1. **Find Product Hunt launchers to connect with.** Makers who launched in your space this month, with their links, as a spreadsheet.
-2. **Plan my Product Hunt launch.** Four weeks of outreach, dated back from your launch day.
-3. **Write my Product Hunt page.** Name, tagline, description, first comment, within every limit.
-4. **Show me what Launcher can do.**
+2. **Comment on today's Product Hunt launches.** Ten, ready to paste, and your Launcher Today page.
+3. **Plan my Product Hunt launch.** Four weeks of outreach, dated back from your launch day.
+4. **Write my Product Hunt page.** Name, tagline, description, first comment, within every limit.
+5. **Show me what Launcher can do.**
 
-Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.4/launcher/SKILL.md
+Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.0/launcher/SKILL.md
 
 **What it sends:** nothing to us. Launcher has no server, no account, no analytics and no tracking.
 

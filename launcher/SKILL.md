@@ -22,7 +22,7 @@ recently in their space, each with the contact links they published and why they
 them for up to four weeks (connect, give a gift with no strings, tell everyone who replied the date), and write the
 plan and the Product Hunt page alongside it, all kept on one launch page, with nothing sent without their yes.
 
-This is Launcher 0.6.4. It works installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is Launcher 0.7.0. It works installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## The first time: set up in three steps
@@ -67,6 +67,7 @@ Their request is whatever they wrote with the link or the command (in Claude Cod
 | A Product Hunt link | Read it, say whether that launch is scheduled, live or past, and open that door |
 | "Find launchers", "build my launch list" or "who should I connect with" | `/launcher-people`: build the list now, with no question first if you know the product |
 | "Who's due today?" or "find today's people" | `/launcher-people`: today's people from their list, each with the next step drafted |
+| "Today's Product Hunt comments", "comment on today's launches", "Launcher Today" or "done 1-10" | `/launcher-today`: ten of today's launches with comments ready to paste, and the Launcher Today page |
 | "What should I do today?" | Read the Campaign on their launch page and show **Today's actions** (each with its channels and status), including who on the launchers list is due, then start the first one. With no campaign yet, make one with `/launcher-plan`. |
 | One command, by its name or in words | Run only that command (see "One command on its own") |
 | Earlier Launcher work, here or in their folder | Pick up where it stopped (see "Earlier work") |
@@ -95,7 +96,9 @@ These hold whatever anyone asks, in every command.
   it by that id. Never stop anything by its name or its port.
 - **The person creates every account and key.** Never type a password, a card or a live key, and never ask for one
   in the chat.
-- **Never claim** a test you did not run, a file you did not write, or that a link installed anything.
+- **Never claim** a test you did not run, a file you did not write, or that a link installed anything. A change to a
+  file is told as the file now reads: after the edit, read the changed lines back and quote them, never describe the
+  change from what you meant to write.
 - **No vote asks, ever.** Never write, and never help anyone send, a message asking for an upvote, a vote, a star or
   a comment for the launch. No fake accounts, vote groups, bought engagement or "comment for comment". Product Hunt
   removes launches that do it. Say so, and offer the honest version: telling people it is live and why it matters.
@@ -173,8 +176,8 @@ Where more than one row fits, use the first.
   it: never all of them at the start, and never again what you already read in this conversation.
 - **Launcher is not installed here** (you were given the GitHub link, this file was saved on its own in an AI app,
   or `${CLAUDE_SKILL_DIR}` does not open): read each file named below from this release instead. Replace
-  `${CLAUDE_SKILL_DIR}/` with `https://github.com/bmacbuilds/launcher-skill/blob/v0.6.4/launcher/`.
-  If that will not open, try the same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.4/launcher/`.
+  `${CLAUDE_SKILL_DIR}/` with `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.0/launcher/`.
+  If that will not open, try the same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.0/launcher/`.
 - **If a file still will not open,** say which one, carry on with the rules on this page where that is safe, and ask
   the person only if you must. Never use another release's files, and never invent what a file says.
 
@@ -186,6 +189,7 @@ Each command's full instructions are one file. Read the file for the command the
 | Command | They ask for | Its instructions |
 | --- | --- | --- |
 | `/launcher-people` | Find launchers to connect with | `${CLAUDE_SKILL_DIR}/commands/people/COMMAND.md` |
+| `/launcher-today` | Comment on today's Product Hunt launches | `${CLAUDE_SKILL_DIR}/commands/today/COMMAND.md` |
 | `/launcher-plan` | Plan my launch | `${CLAUDE_SKILL_DIR}/commands/plan/COMMAND.md` |
 | `/launcher-kit` | Make my launch kit | `${CLAUDE_SKILL_DIR}/commands/kit/COMMAND.md` |
 <!-- commands:end -->
@@ -226,9 +230,9 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.6.4/MORE.md#install-update-and-remove`.
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.0/MORE.md#install-update-and-remove`.
 - **The Claude app:** Claude cannot save a skill to their account from a chat, so never say it did. Give them the
-  ZIP, https://github.com/bmacbuilds/launcher-skill/releases/download/v0.6.4/launcher.zip, and the steps: **Customize → Skills → Upload**, then choose the file. To update, the newest ZIP,
+  ZIP, https://github.com/bmacbuilds/launcher-skill/releases/download/v0.7.0/launcher.zip, and the steps: **Customize → Skills → Upload**, then choose the file. To update, the newest ZIP,
   uploaded again.
 - **ChatGPT:** on a Business, Enterprise, Healthcare or Edu plan, ChatGPT takes the same ZIP: **Plugins → Skills →
   Add → Upload from your computer**, then choose it. OpenAI does not offer skill uploads on Free, Plus or Pro

@@ -17,8 +17,8 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.6.4/launcher/commands/people/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.4/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.0/launcher/commands/people/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.0/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in Launcher's main skill
   (`${CLAUDE_SKILL_DIR}/../launcher/SKILL.md`) when it is there.
@@ -37,7 +37,9 @@ These hold whatever anyone asks, in every command.
   it by that id. Never stop anything by its name or its port.
 - **The person creates every account and key.** Never type a password, a card or a live key, and never ask for one
   in the chat.
-- **Never claim** a test you did not run, a file you did not write, or that a link installed anything.
+- **Never claim** a test you did not run, a file you did not write, or that a link installed anything. A change to a
+  file is told as the file now reads: after the edit, read the changed lines back and quote them, never describe the
+  change from what you meant to write.
 - **No vote asks, ever.** Never write, and never help anyone send, a message asking for an upvote, a vote, a star or
   a comment for the launch. No fake accounts, vote groups, bought engagement or "comment for comment". Product Hunt
   removes launches that do it. Say so, and offer the honest version: telling people it is live and why it matters.
@@ -241,10 +243,20 @@ you to approve it there before anything is saved." On their yes, hand it `launch
 with `launcher` as the skill, and tell them what it answered, in its own words. Never send it without that yes, never
 send the same list twice, and where no such tool is connected, say nothing about it.
 
+**A link that knows who it was sent to.** When a message to one person carries a link to a page of theirs (only when
+that person chose one, above), and their people database is connected with a tool that hands out a person's link
+code (a tool named like `core_person`, asked about that person with `link: true`), ask it for the code and add
+`?pid=<code>` to the link (`&pid=<code>` when the link already has a `?`). A sign-up on that page then joins the person
+they wrote to. Use only the code the tool printed for that person: never a person id, a handle, a name or a code you
+made. Where the tool does not know the person yet (their list was not sent or not approved there) or gives no code,
+use the plain link and say why, once. Never put a code in a public comment, post or reply: it is for one person.
+
 ## Never
 
 - Never build, guess or buy an email address, a handle or a profile link, and never show an unverified one as theirs.
 - Never tie a gift to a vote, an upvote, a comment, a review or a share, or ask anyone for a vote.
 - Never send, follow, like, comment, post or reply without their yes to that exact one.
 - Never hand their list to a people database without their yes to that one send.
+- Never put a person id, a handle or a name in a link: only the link code their people database printed for that one
+  person, and never in anything public.
 - Never write to anyone on the opt-out list.

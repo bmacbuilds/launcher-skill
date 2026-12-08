@@ -17,12 +17,21 @@ description: >-
 The plan is the page every other command reads, so it is short, true and theirs. Give them a first version from
 what they already gave you before asking anything, then improve it one question at a time.
 
-**Every message in this interview has one shape.** What you did or found, in a few lines; then its last line, and
-only its last line, is the one question, on its own, starting "Question:". That line has one question mark and no
-"and" joining two asks, and nothing comes after it: no "or should…", no "tell me…", no list of what you will ask next.
-Not "Question: What will you give each launcher, and is it ready today?" but "Question: What will you give each
-launcher?", and its readiness in the next message. Before you send, read the Question line: if it holds "and" or a
-comma before a second ask, cut it there. Never name the gaps still open in the brief, or what you will ask next.
+**Every message in this interview has one shape.** What you did or found, in a few lines (a change to the plan is
+quoted as the file now reads it, from reading it back after the edit); then its last line, and
+only its last line, is the one question, on its own, starting "Question:". That line asks for one thing, has one
+question mark, and nothing comes after it: no "or should…", no "tell me…". A choice is one ask ("Question: One
+button, or an email first?"). A question becomes two in three ways, and each is cut the same way, keeping the first
+ask and saving the other for the next message:
+
+- **Two asks joined by "and":** not "Question: Where will people land, and how will you see each install?" but
+  "Question: Where will people land to install it?"
+- **A yes or no that carries a second ask:** not "Question: Do you want to build the list now, starting with which
+  space?" but "Question: Shall I build the launchers list now?"
+- **A list of what is still to come:** what is still open lives in the brief file, as its last lines under "Still
+  open", and never in a message. Never name the gaps still open, or what you will ask next.
+
+Before you send, read the Question line against these three, and cut it.
 
 **Every time and every total comes from a tool run in the same turn, copied, never worked out.** A time in another
 zone, the day's start and end there, and the hours every zone is awake at once are copied from `timeline.py day`'s

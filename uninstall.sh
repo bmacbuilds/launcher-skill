@@ -2,7 +2,7 @@
 # Removes Launcher: only the skill folders our installer marked as ours. Nothing you made with it is ever touched.
 set -euo pipefail
 MARKER=".launcher-install"
-COMMANDS="people plan kit"   # written by scripts/sync.py from skill.json
+COMMANDS="people today plan kit"   # written by scripts/sync.py from skill.json
 removed=0
 for base in launcher bmac-launcher; do
   for name in "$base" $(for s in $COMMANDS; do printf '%s-%s ' "$base" "$s"; done); do

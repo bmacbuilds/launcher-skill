@@ -1,6 +1,6 @@
 # Removes Launcher on Windows: only the skill folders our installer marked as ours. Nothing you made with it is ever touched.
 $ErrorActionPreference = "Stop"
-$Commands = @("people", "plan", "kit")   # written by scripts/sync.py from skill.json
+$Commands = @("people", "today", "plan", "kit")   # written by scripts/sync.py from skill.json
 $removed = 0
 foreach ($base in "launcher", "bmac-launcher") {
   foreach ($name in @($base) + @($Commands | ForEach-Object { "$base-$_" })) {

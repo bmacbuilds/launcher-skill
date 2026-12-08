@@ -174,10 +174,20 @@ you to approve it there before anything is saved." On their yes, hand it `launch
 with `launcher` as the skill, and tell them what it answered, in its own words. Never send it without that yes, never
 send the same list twice, and where no such tool is connected, say nothing about it.
 
+**A link that knows who it was sent to.** When a message to one person carries a link to a page of theirs (only when
+that person chose one, above), and their people database is connected with a tool that hands out a person's link
+code (a tool named like `core_person`, asked about that person with `link: true`), ask it for the code and add
+`?pid=<code>` to the link (`&pid=<code>` when the link already has a `?`). A sign-up on that page then joins the person
+they wrote to. Use only the code the tool printed for that person: never a person id, a handle, a name or a code you
+made. Where the tool does not know the person yet (their list was not sent or not approved there) or gives no code,
+use the plain link and say why, once. Never put a code in a public comment, post or reply: it is for one person.
+
 ## Never
 
 - Never build, guess or buy an email address, a handle or a profile link, and never show an unverified one as theirs.
 - Never tie a gift to a vote, an upvote, a comment, a review or a share, or ask anyone for a vote.
 - Never send, follow, like, comment, post or reply without their yes to that exact one.
 - Never hand their list to a people database without their yes to that one send.
+- Never put a person id, a handle or a name in a link: only the link code their people database printed for that one
+  person, and never in anything public.
 - Never write to anyone on the opt-out list.

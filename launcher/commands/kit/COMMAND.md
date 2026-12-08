@@ -79,6 +79,9 @@ from what they use today, where the data goes, who it is for. A question the bri
   them, and the link to the launch. No vote ask.
 - **The thank-you email,** the day after, for the same people: what happened in true numbers they choose to share,
   what they heard, and what comes next. No vote ask.
+- **Both emails end the same way:** their real name, their postal address and a plain way to stop hearing from them.
+  Take the name and address from `me` in `launcher/people.json`; with none there, ask for them once, as that
+  message's question, and keep them in `me`. Never a placeholder such as "[your address]".
 - **Teasers:** three short posts for the week before (X, LinkedIn), each one showing something real, and one for the
   day itself. Every fact in them is one the person gave: no date, number or story of your own. Anything a teaser says about other people (who the launchers are, what they do) says only what the
   launchers list verified.
