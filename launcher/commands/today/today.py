@@ -30,6 +30,10 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.dont_write_bytecode = True        # never leave a __pycache__ in the skill's own folder
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import today_page  # noqa: E402  (the one Today page design, beside this file)
+
 PACIFIC = ZoneInfo("America/Los_Angeles")  # Product Hunt's day runs 12:01 AM to 11:59 PM Pacific
 DAYS_KEPT = 8
 RECENT_DAYS = 14                           # a maker commented on in the last 14 days waits
@@ -224,84 +228,10 @@ def _commented(people: dict, maker: dict, item: dict, at: str) -> int:
 
 
 # ── the page ─────────────────────────────────────────────────────────────────────────────────────────────────────
-STYLE = """
-:root{color-scheme:light dark;--bg:#f6f5f2;--card:#fff;--ink:#16140f;--soft:#5f5a52;--rule:#dcd7ce;--accent:#b5361c;
---ok:#1f6b3a;--check:#16803c}
-@media (prefers-color-scheme:dark){:root{--bg:#141310;--card:#1f1d19;--ink:#f1ede6;--soft:#b4ada2;--rule:#3a362f;
---accent:#ff8a6b;--ok:#7fd49a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
-font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
-main{padding:12px 16px 24px;max-width:720px;margin:0 auto}h1{font-size:22px;line-height:1.2;margin:4px 0 2px}
-h2{font-size:16px;margin:16px 0 6px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
-.meta{color:var(--soft);font-size:14px;margin:0}.launch{border-left:3px solid var(--accent);padding:4px 10px;
-margin:8px 0 0;font-size:15px}.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;
-padding:10px 12px;margin:0 0 8px}.top{display:flex;gap:6px;align-items:baseline;min-width:0}
-.n{font-weight:700;color:var(--accent)}.product{font-weight:700;white-space:nowrap}
-.tag{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.tick{flex:none;position:relative;width:44px;height:44px;margin:-10px -12px -12px auto;padding:0;border:0;
-background:none;cursor:pointer;align-self:flex-start;-webkit-tap-highlight-color:transparent}
-.tick::before{content:"";position:absolute;left:10px;top:10px;width:24px;height:24px;border:2px solid var(--soft);
-border-radius:6px}.tick.on::before{background:var(--check);border-color:var(--check)}
-.tick.on::after{content:"";position:absolute;left:19px;top:14px;width:6px;height:12px;border:solid #fff;
-border-width:0 3px 3px 0;transform:rotate(45deg)}span.tick{cursor:default}.row .tick,.past .tick{margin:0 -12px 0 0}
-.card{position:relative}.card .tick{position:absolute;top:-4px;right:0;margin:0}.card>.top{padding-right:30px}
-.past{display:flex;gap:8px;align-items:flex-start}.past>div{flex:1;min-width:0}
-.small{color:var(--soft);font-size:13px}.offer{color:var(--accent);font-weight:600}
-.text{white-space:pre-wrap;margin:6px 0 8px;font-size:15px;line-height:1.35}
-.btns{display:flex;gap:8px}.btn{flex:1 1 0;min-height:44px;border-radius:9999px;border:1px solid var(--rule);
-background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;line-height:1;
-text-align:center;text-decoration:none;padding:13px 8px;cursor:pointer}
-.btn.copy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;padding:0 12px;
-background:var(--card);border:1px solid var(--rule);border-radius:8px;margin:0 0 6px;color:var(--ink);
-text-decoration:none}.row .product{overflow:hidden;text-overflow:ellipsis}.posted{color:var(--ok);font-size:14px;
-font-weight:600;white-space:nowrap}details{background:var(--card);border:1px solid var(--rule);border-radius:8px;
-margin:0 0 6px;padding:0 12px}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;
-align-items:center;font-size:15px}.past{border-top:1px solid var(--rule);padding:6px 0;font-size:14px}
-.past .small{display:block}.none{color:var(--soft);font-size:14px;margin:0 0 6px}
-"""
-SCRIPT = """
-var KEY = 'launcher-today-checks', ticks = {};
-try { ticks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ticks = {}; }
-function show(b, on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-var oldest = null;
-document.querySelectorAll('[data-day]').forEach(function (d) { var v = d.getAttribute('data-day');
-  if (oldest === null || v < oldest) oldest = v; });
-Object.keys(ticks).forEach(function (k) { if (oldest && k.slice(0, 10) < oldest) delete ticks[k]; });
-document.querySelectorAll('button.tick').forEach(function (b) { show(b, !!ticks[b.getAttribute('data-key')]); });
-document.addEventListener('click', function (e) {
-  var c = e.target.closest('button.tick');
-  if (c) { var k = c.getAttribute('data-key'), on = !c.classList.contains('on'); show(c, on);
-    if (on) { ticks[k] = 1; } else { delete ticks[k]; }
-    try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e2) {} return; }
-  var b = e.target.closest('button[data-copy]'); if (!b) return;
-  var t = document.getElementById(b.getAttribute('data-copy')); if (!t) return;
-  var text = t.textContent;
-  function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy comment'; }, 1500); }
-  function pick() { var r = document.createRange(); r.selectNodeContents(t); var s = window.getSelection();
-    s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: copy it'; }
-  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, pick); }
-  else { pick(); }
-});
-"""
-
-
-def _e(x) -> str:
-    return html.escape(str(x if x is not None else ""), quote=True)
-
-
 def _makers(item: dict) -> str:
-    return ", ".join(f"{_e(m.get('name') or m.get('handle'))} (@{_e(handle_of(m))})" if handle_of(m)
-                     else _e(m.get("name", "")) for m in item.get("makers", []))
-
-
-def _tick(day: str, item: dict) -> str:
-    """The check box: always on when the record says posted; otherwise a tap puts it on, kept in this browser."""
-    name = _e(item.get("product"))
-    if item.get("status") == "posted":
-        return f"<span class='tick on' role=img aria-label='{name}: posted'></span>"
-    return (f"<button class=tick type=button data-key='{_e(day)}|{_e(item.get('link'))}' aria-pressed=false "
-            f"aria-label='Check off {name}'></button>")
+    """Plain words: the shared page escapes everything it shows."""
+    return ", ".join(f"{m.get('name') or m.get('handle')} (@{handle_of(m)})" if handle_of(m) else str(m.get("name", ""))
+                     for m in item.get("makers", []))
 
 
 def _when(at) -> str:
@@ -311,7 +241,7 @@ def _when(at) -> str:
         t = datetime.fromisoformat(str(at))
         return f"{t.hour % 12 or 12}:{t:%M} {'AM' if t.hour < 12 else 'PM'}"
     except ValueError:
-        return _e(at)
+        return str(at)
 
 
 def _long(d: str) -> str:
@@ -319,60 +249,55 @@ def _long(d: str) -> str:
     return f"{x:%a} {x:%b} {x.day}, {x.year}"
 
 
-def page(history: dict, today: date) -> str:
-    """The Launcher Today page, the same every time for the same history."""
+def page_doc(history: dict, today: date) -> dict:
+    """Launcher's words for the shared Today page (today_page.py, the one design every skill's Today page uses)."""
     days = sorted(history.get("days", []), key=lambda d: d["date"], reverse=True)[:DAYS_KEPT]
-    now = next((d for d in days if d["date"] == today.isoformat()), {"date": today.isoformat(), "items": []})
+    d = today.isoformat()
+    now = next((x for x in days if x["date"] == d), {"date": d, "items": []})
     to_paste = [i for i in now.get("items", []) if i.get("status") == "to_paste"]
     posted = sorted([i for i in now.get("items", []) if i.get("status") == "posted"],
                     key=lambda i: str(i.get("at") or ""), reverse=True)
-    out = [f"<!doctype html><html lang=en><head><meta charset=utf-8>",
-           "<meta name=viewport content='width=device-width,initial-scale=1'>",
-           f"<title>{TITLE}</title><style>{STYLE}</style></head><body><main>",
-           f"<h1>{TITLE}</h1><p class=meta>{_e(_long(now['date']))} (Pacific) · <b>{len(to_paste)}</b> to paste · "
-           f"<b>{len(posted)}</b> posted</p>"]
-    launch = now.get("launch") or next((d.get("launch") for d in days if d.get("launch")), None)
+    launch = now.get("launch") or next((x.get("launch") for x in days if x.get("launch")), None)
+    banner = None
     if launch and launch.get("name") and launch.get("date"):
         left = (date.fromisoformat(launch["date"]) - today).days
         when = ("goes live today" if left == 0 else f"goes live {_long(launch['date'])}: "
                 f"{left} day{'' if left == 1 else 's'}") if left >= 0 else f"launched {_long(launch['date'])}"
-        out.append(f"<p class=launch><b>{_e(launch['name'])}</b> {_e(when)}</p>")
-    out.append("<h2>To paste</h2>")
-    if not to_paste:
-        out.append("<p class=none>Nothing waiting. Ask Launcher for today's Product Hunt comments.</p>")
-    for i in to_paste:
-        tid = f"t{i['n']}"
-        stats = "".join(f" · {_e(i[k])} {k}" for k in ("votes", "comments") if i.get(k) is not None)
-        out.append(
-            f"<div class=card data-day={_e(now['date'])}><div class=top><span class=n>{i['n']}</span><span class=product>{_e(i.get('product'))}"
-            f"</span><span class=tag>{_e(i.get('tagline'))}</span>{_tick(now['date'], i)}</div>"
-            f"<div class=small>{_makers(i)}{stats}"
-            + (" · <span class=offer>your offer</span>" if i.get("offer") else "") + "</div>"
-            f"<div class=text id={tid}>{_e(i.get('text'))}</div><div class=btns>"
-            f"<button class='btn copy' type=button data-copy={tid}>Copy comment</button>"
-            f"<a class=btn href='{_e(i.get('link'))}' target=_blank rel=noopener>Open launch</a></div></div>")
-    out.append("<h2>Posted</h2>")
-    if not posted:
-        out.append("<p class=none>None yet today. Say \"done 1-10\", or \"done all but 4\", in the chat.</p>")
-    for i in posted:
-        out.append(f"<a class=row href='{_e(i.get('link'))}' target=_blank rel=noopener>"
-                   f"<span class=product>{_e(i.get('product'))}</span>"
-                   f"<span class=posted>Posted {_e(_when(i.get('at')))}</span>{_tick(now['date'], i)}</a>")
-    past = [d for d in days if d["date"] != now["date"]]
-    if past:
-        out.append(f"<h2>The last {DAYS_KEPT} days</h2>")
-    for d in past:
-        items = d.get("items", [])
-        n_posted = sum(1 for i in items if i.get("status") == "posted")
-        out.append(f"<details data-day={_e(d['date'])}><summary>{_e(_long(d['date']))}: {len(items)} written, {n_posted} posted</summary>")
-        for i in items:
-            status = f"posted {_when(i.get('at'))}" if i.get("status") == "posted" else "not posted"
-            out.append(f"<div class=past><div><a href='{_e(i.get('link'))}' target=_blank rel=noopener>"
-                       f"{_e(i.get('product'))}</a> · <span class=small>{_e(status)}</span>"
-                       f"<div class=small>{_e(i.get('text'))}</div></div>{_tick(d['date'], i)}</div>")
-        out.append("</details>")
-    out.append(f"</main><script>{SCRIPT}</script></body></html>")
-    return "\n".join(out) + "\n"
+        banner = {"text": f"{launch['name']} {when}", "tone": "accent"}
+
+    def card(i: dict) -> dict:
+        meta = [_makers(i)] + [f"{i[k]} {k}" for k in ("votes", "comments") if i.get(k) is not None]
+        return {"day": d, "n": i["n"], "title": i.get("product", ""), "tag": i.get("tagline", ""), "meta": meta,
+                "mark": "your offer" if i.get("offer") else "", "text": i.get("text", ""), "copy": "Copy comment",
+                "open": {"label": "Open launch", "href": i.get("link", "")}, "done": False}
+
+    return {
+        "title": TITLE,
+        "date": f"{_long(d)} (Pacific)",
+        "counts": [[len(to_paste), "to paste"], [len(posted), "posted"]],
+        "banner": banner,
+        "sections": [
+            {"heading": "To paste", "items": [card(i) for i in to_paste],
+             "empty": "Nothing waiting. Ask Launcher for today's Product Hunt comments."},
+            {"heading": "Posted", "items": [{"row": True, "day": d, "title": i.get("product", ""), "href": i.get("link", ""),
+                                             "right": f"Posted {_when(i.get('at'))}".strip(), "done": True}
+                                            for i in posted],
+             "empty": 'None yet today. Say "done 1-10", or "done all but 4", in the chat.'},
+        ],
+        "past": {"heading": f"The last {DAYS_KEPT} days", "days": [
+            {"day": x["date"],
+             "label": f"{_long(x['date'])}: {len(x.get('items', []))} written, "
+                      f"{sum(1 for i in x.get('items', []) if i.get('status') == 'posted')} posted",
+             "rows": [{"title": i.get("product", ""), "href": i.get("link", ""), "text": i.get("text", ""),
+                       "status": f"posted {_when(i.get('at'))}".strip() if i.get("status") == "posted" else "not posted",
+                       "done": i.get("status") == "posted"} for i in x.get("items", [])]}
+            for x in days if x["date"] != d]},
+    }
+
+
+def page(history: dict, today: date) -> str:
+    """The Launcher Today page, the same every time for the same history."""
+    return today_page.render(page_doc(history, today))
 
 
 # ── the command line ─────────────────────────────────────────────────────────────────────────────────────────────

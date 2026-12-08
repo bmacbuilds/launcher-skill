@@ -90,7 +90,7 @@ named), the private `launcher/people.json` (opt-outs, and who they commented on 
 history before the round, so no opt-out is lost and no maker gets a second comment too soon.
 
 **No Brief yet?** Ask, one message at a time and each as that message's only question: what space their product is
-in; then whether there is one link they offer people in that space (a free plan, a catalog, a template), or none.
+in; then whether there is one link they offer people in that space, or none.
 Write both into the Brief, so tomorrow's round asks neither.
 
 ## 1. Find today's launches
@@ -121,12 +121,15 @@ apply those same skips by hand and list each skipped launch with its reason.
   what the maker said in the first comment. The second adds what the other comments have not said. The third is a
   real question for the maker. "Congrats" at most once, and never as the whole first sentence.
 - **Only what the launch shows.** Every feature, number and claim comes from the launch's own page or its comments
-  as you read them. Never say the person used the product, and never claim how other launches did.
+  as you read them. Never say the person used the product, and never claim how other launches did. A guess about
+  how a launch works or who it is for becomes the question, never a statement: not "a shared puzzle for everyone
+  each day gives people something to compare" when the page says only "a daily logic puzzle".
 - **Never ask for anything.** No upvote, vote, support or follow, no "check out my launch", nothing about their own
   launch day.
 - **Their offer, at most twice in ten.** Only where their Brief names an offer and the launch is about what the
   offer helps with: the third sentence, with its link in full and nothing added to it (a comment is public, so
-  never a `?pid=`). No offer named, no offer.
+  never a `?pid=`). Say what the offer is only in the words they used for it: if they gave only a link, call it
+  nothing they did not (not a catalog, a library or a course). No offer named, no offer.
 - **Under 800 characters**, counted with a line of code, never by eye.
 
 ## 3. Save the round, then show it
@@ -166,6 +169,12 @@ only their own mark: it is never "posted", which only their "done" says, and a p
 | An app that can publish a page and update it by its link (Claude Code with artifacts, for one) | Publish `launcher/Launcher Today.html` with the title "Launcher Today", and keep its link in `launcher/today/page.txt`. Every later day and every "done" publishes to that same link. |
 | An app that can run code but not publish pages | The file `launcher/Launcher Today.html`, with where it is, in the main page's words. |
 | A chat with no code | Today's ten in the chat as the page would show them. Give `history.json` as a block to save, and ask for it back before tomorrow's round. |
+
+**Where the files are, word for word.** Each time you name a file you made (the page, the history, the people
+file), unless you know it is on their own computer, say exactly: "These are on a cloud computer, not on yours:
+`<the folder>`. To keep them, download them if your app offers it, or copy the text: I can show any of them here in
+full." If you cannot tell which computer it is, say "may not be on your computer" in place of "on a cloud computer,
+not on yours". Never "These files are…" or any other wording of it.
 
 **Every morning, on its own.** Where their app runs scheduled tasks, offer once to set one up: a daily task, before
 noon Pacific, that asks for "today's Product Hunt comments". Set it up only on their yes. Weekends count: launches go

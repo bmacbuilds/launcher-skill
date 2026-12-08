@@ -18,7 +18,7 @@ Part of the Ownbox Free Skills Library: https://www.ownbox.io/free-skills
 4. **Write my Product Hunt page.** Name, tagline, description, first comment, within every limit.
 5. **Show me what Launcher can do.**
 
-Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.0/launcher/SKILL.md
+Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.1/launcher/SKILL.md
 
 **What it sends:** nothing to us. Launcher has no server, no account, no analytics and no tracking.
 

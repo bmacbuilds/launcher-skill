@@ -1,6 +1,6 @@
 # Launcher
 
-**Your Product Hunt launch team, weeks before launch day: the launchers to know, the plan and the page, each on your yes.** Free and open source, for Claude and ChatGPT. Version 0.7.0.
+**Your Product Hunt launch team, weeks before launch day: the launchers to know, the plan and the page, each on your yes.** Free and open source, for Claude and ChatGPT. Version 0.7.1.
 
 ## Use it right here
 
@@ -15,7 +15,7 @@ It works best with Product Hunt's own connector (free, no key): `https://mcp.pro
 [How to connect it](MORE.md#connect-product-hunt).
 
 Launcher's instructions are one plain text file, if you want to read them first:
-https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.0/launcher/SKILL.md
+https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.1/launcher/SKILL.md
 
 No sign-up, no install and nothing sent to us.
 

@@ -22,7 +22,7 @@ recently in their space, each with the contact links they published and why they
 them for up to four weeks (connect, give a gift with no strings, tell everyone who replied the date), and write the
 plan and the Product Hunt page alongside it, all kept on one launch page, with nothing sent without their yes.
 
-This is Launcher 0.7.0. It works installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is Launcher 0.7.1. It works installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## The first time: set up in three steps
@@ -176,8 +176,8 @@ Where more than one row fits, use the first.
   it: never all of them at the start, and never again what you already read in this conversation.
 - **Launcher is not installed here** (you were given the GitHub link, this file was saved on its own in an AI app,
   or `${CLAUDE_SKILL_DIR}` does not open): read each file named below from this release instead. Replace
-  `${CLAUDE_SKILL_DIR}/` with `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.0/launcher/`.
-  If that will not open, try the same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.0/launcher/`.
+  `${CLAUDE_SKILL_DIR}/` with `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.1/launcher/`.
+  If that will not open, try the same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.1/launcher/`.
 - **If a file still will not open,** say which one, carry on with the rules on this page where that is safe, and ask
   the person only if you must. Never use another release's files, and never invent what a file says.
 
@@ -230,9 +230,9 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.0/MORE.md#install-update-and-remove`.
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.1/MORE.md#install-update-and-remove`.
 - **The Claude app:** Claude cannot save a skill to their account from a chat, so never say it did. Give them the
-  ZIP, https://github.com/bmacbuilds/launcher-skill/releases/download/v0.7.0/launcher.zip, and the steps: **Customize → Skills → Upload**, then choose the file. To update, the newest ZIP,
+  ZIP, https://github.com/bmacbuilds/launcher-skill/releases/download/v0.7.1/launcher.zip, and the steps: **Customize → Skills → Upload**, then choose the file. To update, the newest ZIP,
   uploaded again.
 - **ChatGPT:** on a Business, Enterprise, Healthcare or Edu plan, ChatGPT takes the same ZIP: **Plugins → Skills →
   Add → Upload from your computer**, then choose it. OpenAI does not offer skill uploads on Free, Plus or Pro

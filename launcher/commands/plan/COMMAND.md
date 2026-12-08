@@ -18,7 +18,7 @@ what they already gave you before asking anything, then improve it one question 
 **Every message in this interview has one shape.** What you did or found, in a few lines (a change to the plan is
 quoted as the file now reads it, from reading it back after the edit); then its last line, and
 only its last line, is the one question, on its own, starting "Question:". That line asks for one thing, has one
-question mark, and nothing comes after it: no "or should…", no "tell me…". A choice is one ask ("Question: One
+question mark, is 14 words or fewer (two asks do not fit), and nothing comes after it: no "or should…", no "tell me…". A choice is one ask ("Question: One
 button, or an email first?"). A question becomes two in three ways, and each is cut the same way, keeping the first
 ask and saving the other for the next message:
 
@@ -27,7 +27,9 @@ ask and saving the other for the next message:
 - **A yes or no that carries a second ask:** not "Question: Do you want to build the list now, starting with which
   space?" but "Question: Shall I build the launchers list now?"
 - **A list of what is still to come:** what is still open lives in the brief file, as its last lines under "Still
-  open", and never in a message. Never name the gaps still open, or what you will ask next.
+  open", and never in a message. Never name the gaps still open, what you have not written yet, or what you will
+  ask next. To say why you ask, say only how many questions are left, as a number ("Three more questions."), never
+  what they are.
 
 Before you send, read the Question line against these three, and cut it.
 
@@ -37,7 +39,9 @@ output in that turn (it prints each of them; give it every zone with `--tz`), an
 lines themselves in a block, never restated in your words: its "7:01 AM to 11:01 PM Pacific, 16 hours" stays exactly
 that, never "7 AM to 10 PM" or "15 hours"; a total or a difference (hours left, days, money) is
 copied from a line of code you ran in that turn (`python3 -c 'print(6.43 - 1.67)'`, `python3 -c 'print(30 * 20 / 60)'`
-for 30 calls of 20 minutes in hours), shown with its answer. A product or a division is a total too. If you
+for 30 calls of 20 minutes in hours), shown with its answer. That includes any span of time: how long comments wait,
+how many hours a time zone goes unanswered, how late a reply comes. Never "the first 6 to 7 hours go unanswered"
+unless a tool printed it that turn. A product or a division is a total too. If you
 did not run it in this turn, you do not state it: run it first. Where code cannot run at all, write the sum out step
 by step, as the main page says. Read a tool's output where it prints; never save it to a file (no `tee`, nothing in
 `/tmp`): the only files you write are the launch's own, in `launcher/`.
