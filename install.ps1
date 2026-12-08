@@ -19,7 +19,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Fallback = "bmac-launcher"
 $ReleaseUrl = if ($env:LAUNCHER_RELEASE_URL) { $env:LAUNCHER_RELEASE_URL } else {
-  "https://github.com/bmacbuilds/launcher-skill/archive/refs/tags/v0.6.3.zip" }
+  "https://github.com/bmacbuilds/launcher-skill/archive/refs/tags/v0.6.4.zip" }
 $Marker = ".launcher-install"
 $Commands = @("people", "plan", "kit")   # written by scripts/sync.py from skill.json
 

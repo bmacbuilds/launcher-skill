@@ -94,7 +94,8 @@ the dated rule and say when it was read. Never write a rule no page says.
 ## 4. Who launches it, and a hunter
 
 Product Hunt's guide gives two ways: "I made this: you're the hunter and one of the makers", or someone else hunts
-it. Most makers launch their own product; say so, and never promise that a hunter changes the result. If they want a
+it. Say that both are Product Hunt's own ways, with no claim about which most makers choose or how either does,
+and never promise that a hunter changes the result. If they want a
 hunter, choose one who knows the product and its buyers, and draft a short request: what it is in one line, why
 them, the date, and an offer to show them the private draft. They send it by hand. On Product Hunt, inviting a hunter
 and adding makers are changes that wait for their yes (the rule in Launcher's main skill). Write the choice into

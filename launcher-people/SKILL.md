@@ -17,8 +17,8 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.6.3/launcher/commands/people/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.3/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.6.4/launcher/commands/people/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.6.4/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in Launcher's main skill
   (`${CLAUDE_SKILL_DIR}/../launcher/SKILL.md`) when it is there.

@@ -1,9 +1,9 @@
 {
   "name": "launcher-skill",
   "displayName": "Launcher",
-  "privacyPolicyUrl": "https://github.com/bmacbuilds/launcher-skill/blob/v0.6.3/plugin/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/bmacbuilds/launcher-skill/blob/v0.6.4/plugin/PRIVACY.md",
   "description": "Your Product Hunt launch team: the plan, the page and the people, each on your yes.",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "author": {
     "name": "Brian MacDonald",
     "url": "https://github.com/bmacbuilds"
