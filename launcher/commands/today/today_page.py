@@ -28,7 +28,8 @@ render(doc); the design lives here.
     ROW, a past day's line: {"day", "title", "href", "status", "text", "done": bool}
 
 "done" is what the record says (posted, pasted): such an item is always checked. Anything else gets a check box a
-tap turns green, kept in that browser by day and link, so the same item keeps its check on the days below.
+tap turns green, kept in that browser by day and link, so the same item keeps its check on the days below. A check
+box is never inside a link: a row is its link and its box side by side, so a tap on the box only checks it.
 """
 from __future__ import annotations
 
@@ -68,9 +69,11 @@ text-align:center;text-decoration:none;padding:13px 8px;cursor:pointer}
 .btn.copy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;padding:0 12px;
 background:var(--card);border:1px solid var(--rule);border-radius:8px;margin:0 0 6px;color:var(--ink);
-text-decoration:none}.row .product{overflow:hidden;text-overflow:ellipsis}.posted{color:var(--ok);font-size:14px;
-font-weight:600;white-space:nowrap}details{background:var(--card);border:1px solid var(--rule);border-radius:8px;
-margin:0 0 6px;padding:0 12px}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;
+text-decoration:none}.row>a{flex:1;min-width:0;display:flex;justify-content:space-between;gap:8px;
+align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.row .product{overflow:hidden;text-overflow:ellipsis}.posted{color:var(--ok);font-size:14px;font-weight:600;
+white-space:nowrap}details{background:var(--card);border:1px solid var(--rule);border-radius:8px;margin:0 0 6px;
+padding:0 12px}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;
 align-items:center;font-size:15px}.past{border-top:1px solid var(--rule);padding:6px 0;font-size:14px}
 .past .small{display:block}.none{color:var(--soft);font-size:14px;margin:0 0 6px}
 """
@@ -85,7 +88,7 @@ Object.keys(ticks).forEach(function (k) { if (oldest && k.slice(0, 10) < oldest)
 document.querySelectorAll('button.tick').forEach(function (b) { show(b, !!ticks[b.getAttribute('data-key')]); });
 document.addEventListener('click', function (e) {
   var c = e.target.closest('button.tick');
-  if (c) { var k = c.getAttribute('data-key'), on = !c.classList.contains('on'); show(c, on);
+  if (c) { e.preventDefault(); var k = c.getAttribute('data-key'), on = !c.classList.contains('on'); show(c, on);
     if (on) { ticks[k] = 1; } else { delete ticks[k]; }
     try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e2) {} return; }
   var b = e.target.closest('button[data-copy]'); if (!b) return;
@@ -147,9 +150,10 @@ def _card(item: dict, tid: str) -> str:
 
 
 def _row(item: dict) -> str:
-    return (f"<a class=row href='{_e(item.get('href'))}' target=_blank rel=noopener>"
+    """The link and the check box side by side, never one inside the other: a tap on the box only checks it."""
+    return (f"<div class=row><a href='{_e(item.get('href'))}' target=_blank rel=noopener>"
             f"<span class=product>{_e(item.get('title'))}</span>"
-            f"<span class=posted>{_e(item.get('right'))}</span>{_tick(item, item.get('title', ''))}</a>")
+            f"<span class=posted>{_e(item.get('right'))}</span></a>{_tick(item, item.get('title', ''))}</div>")
 
 
 def render(doc: dict) -> str:
