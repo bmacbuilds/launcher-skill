@@ -18,8 +18,20 @@ Part of the Ownbox Free Skills Library: https://www.ownbox.io/free-skills
 4. **Write my Product Hunt page.** Name, tagline, description, first comment, within every limit.
 5. **Show me what Launcher can do.**
 
-Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.2/launcher/SKILL.md
+Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.3/launcher/SKILL.md
 
 **What it sends:** nothing to us. Launcher has no server, no account, no analytics and no tracking.
 
 Free and open source, by Brian MacDonald. Everything else, and how to install it in Claude Code: [MORE.md](MORE.md).
+
+<!-- Every command: written by Skill Lab's Kit (kit/command_list.py) from MORE.md. Change it there. -->
+## Every command
+
+Launcher is one skill, `/launcher`, and each of its 4 commands also works on its own: type the command, or say the words. In a chat with Launcher, say "help" to see this list.
+
+| Command | Or say |
+|---|---|
+| `/launcher-people` | Find launchers to connect with |
+| `/launcher-today` | Comment on today's Product Hunt launches |
+| `/launcher-plan` | Plan my launch |
+| `/launcher-kit` | Make my launch kit |
