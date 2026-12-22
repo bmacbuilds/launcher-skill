@@ -17,8 +17,8 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.5/launcher/commands/people/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.5/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.6/launcher/commands/people/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.6/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in Launcher's main skill
   (`${CLAUDE_SKILL_DIR}/../launcher/SKILL.md`) when it is there.
@@ -77,11 +77,16 @@ These hold whatever anyone asks, in every command.
   ("next: time and money, then landing pages, then who covers the night"), and never add a second ask after the
   first ("start with the name"): the message ends with its one question, on a line of its own, and nothing after it.
 - **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
-  person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
-  them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
-  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours".
+  person's own computer, name the file first, then say where it is: "I saved your plan and page as
+  `launcher/launch.md`. It is on a cloud computer, not on yours. To keep it, download it if your app offers it,
+  or copy the text: I can show it here in full." A folder under `/tmp`, or one you cannot place, always gets
+  "may not be on your computer", never "on a cloud computer". Give the folder by its short name (`launcher/`),
+  never a long path.
   Say it the first time you make a file in a conversation, and again when you hand the finished work over. In
   between, the file's name is enough. Never name a download or a ZIP that does not exist yet.
+  Asked how to get a file onto their phone or computer, never describe buttons you cannot see: ask once "Is this
+  your own computer?", then give that case's steps (their own computer: the folder to open; a cloud computer:
+  download it from the app if it offers a download, or ask for the file's text or a ZIP).
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them to paste what you need.
@@ -94,8 +99,12 @@ The best launches start weeks before launch day, with makers who already know yo
 it with them, one person at a time. Start as early as they can: four weeks out is best; any time before launch helps.
 
 Read the **Brief** in `launcher/launch.md` and the private `launcher/people.json` first (in a chat, ask for the saved
-file before drafting any message, so no opt-out is lost). With no brief yet, ask the two things the search needs:
-what the product does, and the launch date.
+file before drafting any message, so no opt-out is lost). **With no brief yet, try first, ask after:** build the
+list in the same reply as their ask, with no question before it, from what they have already said about their
+product. With nothing said, read this month's launches as they stand and ask what they are launching as that
+reply's one question. The launch date waits until after the first list.
+
+Say nothing about tools, approvals or checks that did not run: do the check by hand and label it.
 
 ## 1. Build the list
 
@@ -109,8 +118,9 @@ yours:"** and why. Ask once, after the first list, whether to keep those; until 
 else. A maker who does similar work is often the best person to know. Then add **the people who already care:**
 their own customers, sign-ups and contacts, if they paste them.
 
-**People they already contacted** for this launch come first: ask once, before the list, whether they have already
-reached out to anyone. Add each with what happened and when (their word is the source, `confirmed_by: "the
+**People they already contacted** for this launch come first: ask once, after the first list and before the first
+message to a maker is drafted, whether they have already reached out to anyone. Add each with what happened and
+when (their word is the source, `confirmed_by: "the
 person"`), so the stages, the follow-up limits and the opt-outs hold for them too, and nobody is contacted twice or
 found again as new.
 
@@ -149,10 +159,17 @@ launches they paste. Public pages only: nothing behind a login, nothing paid, no
   may fit, five at most, with no maker named. A draft for one names the product, never a person, and says how to
   reach the maker: open the launch, tap the maker's name, and use the links on their own profile.
 - **Never a row that is not a launch:** no category or kind of product in a maker's place, and never padded to ten.
-- **With nothing you could read, say so in one line, and ask for the one thing that starts the list:** "Paste one
-  Product Hunt launch from your space, its link or its page's text: I will start your list from its makers."
-  Add two or three words they can search Product Hunt for, from who buys their product, and stop there: no table
-  of categories and no method.
+- **With nothing you could read, say so in one line and ask in that same reply for the one thing that starts the
+  list:** "I couldn't read Product Hunt from here. Paste the link of one Product Hunt launch from your space, or
+  send a screenshot of Product Hunt's front page: I will start your list from it." Not a word about why (a tool,
+  a permission, a blocked page). Add two or three words they can search Product Hunt for, from who buys their
+  product, and stop there: no table of categories and no method. When they have named people who already care,
+  the note to them still comes first in that reply, and the ask is its last line.
+- **Then work from what they send.** A link they paste often opens where a page you looked for did not: read it,
+  and its makers start the list. If it still will not open, say only "That link did not open here." and ask for
+  that page's text or a screenshot of it. A front page (a screenshot or its text) shows launches, not makers:
+  list the ones that fit as "to check", each with its name, its tagline and why it may fit, and ask which one
+  they will open and paste first.
 
 **Each person is a row in `people.json`**, kind `maker`, with their launch in `facts` (`product`, `launched` with the
 date and the rank if shown, the launch link as `source`) and each channel in `ids` with where it came from. Then give

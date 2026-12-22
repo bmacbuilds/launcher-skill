@@ -17,8 +17,8 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.5/launcher/commands/kit/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.5/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.6/launcher/commands/kit/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.6/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in Launcher's main skill
   (`${CLAUDE_SKILL_DIR}/../launcher/SKILL.md`) when it is there.
@@ -77,11 +77,16 @@ These hold whatever anyone asks, in every command.
   ("next: time and money, then landing pages, then who covers the night"), and never add a second ask after the
   first ("start with the name"): the message ends with its one question, on a line of its own, and nothing after it.
 - **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
-  person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
-  them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
-  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours".
+  person's own computer, name the file first, then say where it is: "I saved your plan and page as
+  `launcher/launch.md`. It is on a cloud computer, not on yours. To keep it, download it if your app offers it,
+  or copy the text: I can show it here in full." A folder under `/tmp`, or one you cannot place, always gets
+  "may not be on your computer", never "on a cloud computer". Give the folder by its short name (`launcher/`),
+  never a long path.
   Say it the first time you make a file in a conversation, and again when you hand the finished work over. In
   between, the file's name is enough. Never name a download or a ZIP that does not exist yet.
+  Asked how to get a file onto their phone or computer, never describe buttons you cannot see: ask once "Is this
+  your own computer?", then give that case's steps (their own computer: the folder to open; a cloud computer:
+  download it from the app if it offers a download, or ask for the file's text or a ZIP).
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them to paste what you need.
@@ -105,6 +110,8 @@ everything, and never again a part they already have unless it changed. Then imp
 landing page address and anything else come one at a time after. Each part says where
 its facts came from when it is not obvious.
 
+Say nothing about tools, approvals or checks that did not run: do the check by hand and label it.
+
 ## 1. The Product Hunt page
 
 Write each field, and show its count against its limit. With their Product Hunt connector, read the live limits
@@ -115,9 +122,17 @@ first (`get_launch_context`, its `composer_limits`); otherwise use `<this comman
 | **Name** | 40 characters | The product's own name. Nothing else in it. |
 | **Tagline** | 60 characters | What it does, for whom, in plain words. No "revolutionary", no "AI-powered" unless that is the point. |
 | **Description** | 500 characters | The problem in one line, what it does in two, the proof in one, and what it costs. |
-| **Topics** | up to 3 | The three a buyer would browse, each one a name on Product Hunt's own topic list (with the connector, `get_launch_context` with `topic` finds it); a topic it cannot find is not used. |
+| **Topics** | up to 3 | The three a buyer would browse, each one a name on Product Hunt's own topic list (with the connector, `get_launch_context` with `topic` finds it); a topic it cannot find is not used. Without the connector, name no topic as Product Hunt's: give two or three words to type into its topic box when they submit, from who buys it and what it does ("Topics: you choose up to 3 on Product Hunt's form. Try typing 'invoicing', 'freelancers' or 'time tracking'."). |
 | **Categories** | up to 3 | The categories the launchers list came from, if they fit. |
 | **Promo** (optional) | 25 characters, code 15 | An offer only for Product Hunt visitors, if they want one. |
+
+**Their words only.** No adjective or selling word they did not use: not "simple", "easy", "powerful" or "just
+$12" unless they said it. A field that reads thin is short of a fact, never of an adjective: leave it short.
+
+**A short description is filled with one fact, asked for once.** When the tagline is chosen and the description
+is still under about 300 of its 500 characters, that reply's one question asks for the fact it lacks most, in
+the table's order: how it works ("What does someone do in it on a normal day?"), then the proof, then what it
+costs. Put their answer in the description, in their words, and show it again with its count.
 
 Give three taglines to choose from, each with its count. **Count before you show:** in Claude Code put the fields
 in `page.json` (the three taglines as a list: `"tagline": ["...", "...", "..."]`), run

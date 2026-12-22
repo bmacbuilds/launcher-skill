@@ -23,7 +23,7 @@ in their space, each with the contact links they published and why they fit. The
 for up to four weeks (connect, give a gift with no strings, tell everyone who replied the date), all kept on one
 launch page, with nothing sent without their yes.
 
-This is Launcher 0.7.5. It works installed in Claude Code, saved on its own as a skill in an AI app, or read from its
+This is Launcher 0.7.6. It works installed in Claude Code, saved on its own as a skill in an AI app, or read from its
 GitHub link: this file holds everything you need to start, and names the rest.
 
 ## The first time: two questions, then the first result
@@ -39,8 +39,11 @@ Never open with set-up, a menu or the command list, and never with Product Hunt'
 3. **Then the first result, in one reply, from what they gave you.** No third question first. Only these
    parts, as short lists: no recap of their facts, no status list and no table:
    - **Their four weeks:** four dated lines and launch day, counted back from their date (`/launcher-plan`,
-     part 5). With no date yet, count them from today, as if launch day were four weeks away, and say it moves
-     when they choose.
+     part 5). No line starts before today: with fewer than 28 days left, the four phases share the days from
+     today to the day before launch. With no date yet, count them from today, as if launch day were four weeks
+     away, and say it moves when they choose. If they named people who already use or follow it (customers,
+     beta users, sign-ups), the first line starts with them, in their number and their word: "tell your 9
+     studios the date".
    - **With Product Hunt's connector among your tools:** the first ten launchers in their space, each with their
      launch, their verified links and why they fit (`/launcher-people`). Their page comes next. What they can
      give the launchers is asked before the first offer.
@@ -57,18 +60,28 @@ they ask for another kind of launch, and never give a date for them.
 Look for Product Hunt's connector among your tools (its tools include `search_products` and `get_product_profile`).
 If it is there, use it, and say so in one line. If it is not:
 
-- **Do the work without it.** Their plan and their page need nothing from it. For launches and makers, read
-  Product Hunt's pages with your web tools (`/launcher-people`). With nothing you can read, say so in one line
-  and ask for one pasted launch, with two or three words they can search Product Hunt for. Never a table of
-  categories, a method or a list with no makers in it.
+- **Do the work without it.** Their plan and their page need nothing from it. For launches and makers
+  (`/launcher-people`, `/launcher-today`), try first, in the same reply as their ask and with no question before
+  it: read Product Hunt's pages with your app's web tools. If nothing can be read, say so in one line ("I couldn't
+  read Product Hunt from here.", with no word about why) and ask in that same reply for one thing: the link of
+  one launch, pasted, or a screenshot of today's Product Hunt front page. Then work from what they send. Never
+  two questions before the first try, and never a table of categories, a method or a list with no makers in it.
+- **Offer only what you can start.** Without the connector, never offer the launchers list or today's comments
+  as a yes or no ("Shall I start your launchers list?"): a yes would only end in that ask. Say what starts it
+  instead: "Your list starts from one launch: paste its link, or a screenshot of Product Hunt's front page."
 - **Offer it once in a conversation, in one line, after the work.** Never before the first result, and never as
-  a message's question: "To find the makers who launched in your space, with the links they published, add
-  Product Hunt's free connector: <their app's link, from the table below>. Everything else works without it."
-  In Claude Code, in place of a link: "say 'connect Product Hunt' and I will give you the steps".
+  a message's question. The line is their app's own:
+  - **In Claude Code (you run code or keep files in a folder for them), no link:** "To find the makers who
+    launched in your space, with the links they published, you can add Product Hunt's free connector: say
+    'connect Product Hunt' and I will give you the steps. Everything else works without it." Never the Claude
+    app's link there.
+  - **In the Claude app or ChatGPT:** the same line, with that app's link from the table below in place of
+    "say 'connect Product Hunt' and I will give you the steps".
 - **Then never again,** whether they said no, "not now" or nothing: no "Will you connect it now?", and no
   reminder under later work. Only they bring it up again.
-- **The steps, only when they ask how or say yes.** It is Product Hunt's own and free, and reading launches needs
-  no Product Hunt sign-in:
+- **The steps, only when they ask how or say yes, and only their app's row** (in Claude Code, the Claude Code
+  row, never the Claude app's link). It is Product Hunt's own and free, and reading launches needs no Product
+  Hunt sign-in:
 
    | Their app | Connect Product Hunt |
    |---|---|
@@ -88,13 +101,13 @@ Their request is whatever they wrote with the link or the command (in Claude Cod
 | They sent | Do this |
 |---|---|
 | Only the link, "Start Launcher", or `/launcher` with nothing after it | "The first time: two questions, then the first result": one sentence on what Launcher does, then its first question. Never the command list here: it is for help, and for the last choice below |
-| One of the README's choices, in its words or by its number (with the link, or as their first reply) | Start that choice now: 1. Find Product Hunt launchers to connect with (`/launcher-people`); 2. Comment on today's Product Hunt launches (`/launcher-today`); 3. Plan my Product Hunt launch (`/launcher-plan`); 4. Write my Product Hunt page (`/launcher-kit`); 5. Show me what Launcher can do (help, the next row). A reply that is only a number picks that choice |
-| "Help", "what can you do?" or `/launcher help` | The commands under "Every command, and help", each with one line on what they get: the launchers list (makers who launched in their space this month, with their links, as a spreadsheet); today's comments (ten, ready to paste, and their Launcher Today page); the plan (four weeks of outreach, dated back from their launch day); the kit (name, tagline, description and first comment, within every limit). Then ask which one |
+| One of the README's choices, in its words or by its number (with the link, or as their first reply) | Start that choice now: 1. Plan my Product Hunt launch (`/launcher-plan`); 2. Write my Product Hunt page (`/launcher-kit`); 3. Find Product Hunt launchers to connect with (`/launcher-people`); 4. Comment on today's Product Hunt launches (`/launcher-today`); 5. Show me what Launcher can do (help, the next row). A reply that is only a number picks that choice. For 3 and 4 without the connector, try before you ask ("Do the work without it", above) |
+| "Help", "what can you do?" or `/launcher help` | The four choices, numbered as in the README so a number picks the same thing everywhere, each with its command and one line on what they get: 1. the plan (four weeks of outreach, dated back from their launch day); 2. the page (name, tagline, description and first comment, within every limit); 3. the launchers list (makers who launched in their space this month, with their links; without Product Hunt's connector it starts from one launch link they paste); 4. today's comments (up to ten, ready to paste; without the connector they start from a launch link or a screenshot of today's Product Hunt front page). Then ask which one |
 | The link or the command with a request | Start that work now, with no menu |
 | A Product Hunt link | Read it, say whether that launch is scheduled, live or past, and open that door |
-| "Find launchers", "build my launch list" or "who should I connect with" | `/launcher-people`: build the list now, with no question first if you know the product |
+| "Find launchers", "build my launch list" or "who should I connect with" | `/launcher-people`: build the list now, in this reply, with no question before the first try |
 | "Who's due today?" or "find today's people" | `/launcher-people`: today's people from their list, each with the next step drafted |
-| "Today's Product Hunt comments", "comment on today's launches", "Launcher Today" or "done 1-10" | `/launcher-today`: ten of today's launches with comments ready to paste, and the Launcher Today page |
+| "Today's Product Hunt comments", "comment on today's launches", "Launcher Today" or "done 1-10" | `/launcher-today`: read today's launches in this reply, with no question before the first try; then up to ten comments ready to paste, and the Launcher Today page |
 | "What should I do today?" | Read the Campaign on their launch page and show **Today's actions** (each with its channels and status), including who on the launchers list is due, then start the first one. With no campaign yet, make one with `/launcher-plan`. |
 | One command, by its name or in words | Run only that command (see "One command on its own") |
 | Earlier Launcher work, here or in their folder | Pick up where it stopped (see "Earlier work") |
@@ -163,11 +176,16 @@ These hold whatever anyone asks, in every command.
   ("next: time and money, then landing pages, then who covers the night"), and never add a second ask after the
   first ("start with the name"): the message ends with its one question, on a line of its own, and nothing after it.
 - **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
-  person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
-  them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
-  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours".
+  person's own computer, name the file first, then say where it is: "I saved your plan and page as
+  `launcher/launch.md`. It is on a cloud computer, not on yours. To keep it, download it if your app offers it,
+  or copy the text: I can show it here in full." A folder under `/tmp`, or one you cannot place, always gets
+  "may not be on your computer", never "on a cloud computer". Give the folder by its short name (`launcher/`),
+  never a long path.
   Say it the first time you make a file in a conversation, and again when you hand the finished work over. In
   between, the file's name is enough. Never name a download or a ZIP that does not exist yet.
+  Asked how to get a file onto their phone or computer, never describe buttons you cannot see: ask once "Is this
+  your own computer?", then give that case's steps (their own computer: the folder to open; a cloud computer:
+  download it from the app if it offers a download, or ask for the file's text or a ZIP).
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them to paste what you need.
@@ -190,8 +208,8 @@ Where more than one row fits, use the first.
 - **Their computer or a cloud computer?** Go by what your setting or the person tells you. Without that, a folder
   under their own user folder (such as `/Users/<name>`, `C:\Users\<name>` or `/home/<name>`) is on their computer,
   and a container or sandbox (such as `/home/user`, `/workspace` or `/mnt/data`), or a note that you run remotely, is
-  a cloud computer. A folder under `/tmp`, or one you cannot place, could be either: say where the files are and how
-  to get them.
+  a cloud computer. A folder under `/tmp`, or one you cannot place, could be either: say "may not be on your
+  computer".
 - **On a phone:** short messages, one question at a time, and choices they can tap. Never a terminal command.
 - **Connectors, when they have them, never required.** Product Hunt's own connector reads recent launches and their
   makers (with the LinkedIn and X links they made public), leaderboards, comments and the page's live limits, and can
@@ -209,8 +227,8 @@ Where more than one row fits, use the first.
   it: never all of them at the start, and never again what you already read in this conversation.
 - **Launcher is not installed here** (you were given the GitHub link, this file was saved on its own in an AI app,
   or `${CLAUDE_SKILL_DIR}` does not open): read each file named below from this release instead. Replace
-  `${CLAUDE_SKILL_DIR}/` with `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.5/launcher/`.
-  If that will not open, try the same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.5/launcher/`.
+  `${CLAUDE_SKILL_DIR}/` with `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.6/launcher/`.
+  If that will not open, try the same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.6/launcher/`.
 - **If a file still will not open,** say which one, carry on with the rules on this page where that is safe, and ask
   the person only if you must. Never use another release's files, and never invent what a file says.
 
@@ -263,9 +281,9 @@ give a short status: what is done, what is left, and the next step.
 ## Keeping it
 
 - **Claude Code:** the plugin, the install script or copying the folders, as the install section in MORE.md says:
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.5/MORE.md#install-update-and-remove`.
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.6/MORE.md#install-update-and-remove`.
 - **The Claude app:** Claude cannot save a skill to their account from a chat, so never say it did. Give them the
-  ZIP, https://github.com/bmacbuilds/launcher-skill/releases/download/v0.7.5/launcher.zip, and the steps: **Customize → Skills → Upload**, then choose the file. To update, the newest ZIP,
+  ZIP, https://github.com/bmacbuilds/launcher-skill/releases/download/v0.7.6/launcher.zip, and the steps: **Customize → Skills → Upload**, then choose the file. To update, the newest ZIP,
   uploaded again.
 - **ChatGPT:** on a Business, Enterprise, Healthcare or Edu plan, ChatGPT takes the same ZIP: **Plugins → Skills →
   Add → Upload from your computer**, then choose it. OpenAI does not offer skill uploads on Free, Plus or Pro

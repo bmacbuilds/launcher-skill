@@ -1,3 +1,13 @@
+# Launcher 0.7.6
+
+- **Start with what always works:** your launch plan and your Product Hunt page are choices 1 and 2.
+- **No dead end without Product Hunt's connector.** Paste one launch link or a screenshot of the front page, and get comments or your first makers.
+- **Fewer questions.** Launcher tries first, then asks once.
+- **Your own people come first in the plan.** Say you have 9 customers, and week one starts with telling them the date.
+- **One short question fills a thin description,** in your own words.
+
+Free and open source (MIT), by Brian MacDonald. Get it at https://www.bmacbuilds.us/launcher-skill
+
 # Launcher 0.7.5
 
 - **Start in two messages:** say what you are launching and when, and get your four weeks, dated, and your Product Hunt page, started.

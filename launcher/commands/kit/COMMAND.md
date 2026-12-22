@@ -28,6 +28,8 @@ everything, and never again a part they already have unless it changed. Then imp
 landing page address and anything else come one at a time after. Each part says where
 its facts came from when it is not obvious.
 
+Say nothing about tools, approvals or checks that did not run: do the check by hand and label it.
+
 ## 1. The Product Hunt page
 
 Write each field, and show its count against its limit. With their Product Hunt connector, read the live limits
@@ -38,9 +40,17 @@ first (`get_launch_context`, its `composer_limits`); otherwise use `<this comman
 | **Name** | 40 characters | The product's own name. Nothing else in it. |
 | **Tagline** | 60 characters | What it does, for whom, in plain words. No "revolutionary", no "AI-powered" unless that is the point. |
 | **Description** | 500 characters | The problem in one line, what it does in two, the proof in one, and what it costs. |
-| **Topics** | up to 3 | The three a buyer would browse, each one a name on Product Hunt's own topic list (with the connector, `get_launch_context` with `topic` finds it); a topic it cannot find is not used. |
+| **Topics** | up to 3 | The three a buyer would browse, each one a name on Product Hunt's own topic list (with the connector, `get_launch_context` with `topic` finds it); a topic it cannot find is not used. Without the connector, name no topic as Product Hunt's: give two or three words to type into its topic box when they submit, from who buys it and what it does ("Topics: you choose up to 3 on Product Hunt's form. Try typing 'invoicing', 'freelancers' or 'time tracking'."). |
 | **Categories** | up to 3 | The categories the launchers list came from, if they fit. |
 | **Promo** (optional) | 25 characters, code 15 | An offer only for Product Hunt visitors, if they want one. |
+
+**Their words only.** No adjective or selling word they did not use: not "simple", "easy", "powerful" or "just
+$12" unless they said it. A field that reads thin is short of a fact, never of an adjective: leave it short.
+
+**A short description is filled with one fact, asked for once.** When the tagline is chosen and the description
+is still under about 300 of its 500 characters, that reply's one question asks for the fact it lacks most, in
+the table's order: how it works ("What does someone do in it on a normal day?"), then the proof, then what it
+costs. Put their answer in the description, in their words, and show it again with its count.
 
 Give three taglines to choose from, each with its count. **Count before you show:** in Claude Code put the fields
 in `page.json` (the three taglines as a list: `"tagline": ["...", "...", "..."]`), run

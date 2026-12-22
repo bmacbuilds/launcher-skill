@@ -17,12 +17,18 @@ the Launcher Today page. The person posts every comment themselves.
 
 Read first: the **Brief** in `launcher/launch.md` (their space, their own launch and its date, and any offer they
 named), the private `launcher/people.json` (opt-outs, and who they commented on lately), and
-`launcher/today/history.json` (the last 8 days). In a chat where no file is kept, ask for the saved people file and
-history before the round, so no opt-out is lost and no maker gets a second comment too soon.
+`launcher/today/history.json` (the last 8 days). In a chat where no file is kept, a person who says they have done
+a round before gives you the saved people file and history first, so no opt-out is lost and no maker gets a second
+comment too soon. Anyone else is new and has neither: ask for nothing.
 
-**No Brief yet?** Ask, one message at a time and each as that message's only question: what space their product is
-in; then whether there is one link they offer people in that space, or none.
-Write both into the Brief, so tomorrow's round asks neither.
+Say nothing about tools, approvals or checks that did not run: do the check by hand and label it. Where the page
+cannot be built, the comments in the chat are the round: no word about the page.
+
+**No Brief yet? Try first, ask after.** Find today's launches (part 1) in the same reply as their ask, with no
+question before it. Their space is whatever they have already said about their product. With nothing said, use
+today's launches as they stand, and add one line under the round: "Tell me what you are launching and I will
+choose the launches nearest your space." Whether there is one link they offer people in that space is asked once,
+after their first "done", never before a round. Write both into the Brief, so tomorrow's round asks neither.
 
 ## 1. Find today's launches
 
@@ -33,9 +39,23 @@ launches, so only launches live today are used, and yesterday's only to fill the
   `launched_within_days: 1` and their space's words (use 2 when yesterday's are needed to fill). For each candidate,
   `get_launch` (tagline, description, makers, and whether the first comment is a maker's), and `list_comments` (it
   takes the numeric launch id) for what has been said already.
-- **Without it:** Product Hunt's own pages, with your app's web tools; say which pages you will read first. With
-  no web tools either, ask them to paste today's launches (the leaderboard's text, or the launches they want to
-  comment on) and write from what they paste: never a comment on a launch you have not read.
+- **Without it, try before you ask, in the same reply as their ask:** read today's leaderboard on Product Hunt
+  with your app's web tools, then each launch's own page. Where your app opens only pages it found by search,
+  search for today's Product Hunt launches first. Say in one line which pages you read.
+- **If nothing can be read, say so in one line and ask in that same reply for one thing,** as its only question:
+  "I couldn't read Product Hunt from here. Paste the link of one launch you want to comment on, or send a
+  screenshot of today's Product Hunt front page." Not a word about why (a tool, a permission, a blocked page),
+  and no question about their space or their offer before it. Then work from what they send:
+  - **A link they paste** often opens where a page you looked for did not: read it and write its comment. If it
+    still will not open, say only "That link did not open here." and ask for that page's text or a screenshot
+    of it.
+  - **The front page, as a screenshot or as text,** shows each launch's name, tagline and counts. Choose the
+    launches nearest their space, up to ten (all of them when you do not know their space), and write each
+    comment from its name and tagline alone: two or three sentences that end in a real question about what the
+    tagline leaves open, with nothing stated about how the product works. Above them, once: "Written from each
+    tagline only: open the launch and read it before you post." A fuller comment comes when they paste that
+    launch's page.
+  - Never a comment on a launch you know only from memory or from a search summary.
 
 Write what you found to `launcher/today/candidates.json`, one launch each: `{product, tagline, link, launched
 (YYYY-MM-DD, Pacific), makers: [{name, handle}], votes, comments, description, maker_commented_first, comments_open,
@@ -104,11 +124,12 @@ only their own mark: it is never "posted", which only their "done" says, and a p
 | A chat with no code | Today's ten in the chat as the page would show them. Give `history.json` as a block to save, and ask for it back before tomorrow's round. |
 
 **Where the files are, word for word.** When you name a file you made (the page, the history, the people
-file), unless you know it is on their own computer, say exactly: "These are on a cloud computer, not on yours:
-`<the folder>`. To keep them, download them if your app offers it, or copy the text: I can show any of them here in
-full." If you cannot tell which computer it is, say "may not be on your computer" in place of "on a cloud computer,
-not on yours". Never "These files are…" or any other wording of it. Say it the first time you make a file in a
-conversation, and again when you hand the finished work over. In between, the file's name is enough.
+file), unless you know it is on their own computer, name the file first, then say where it is: "I saved today's
+comments as `launcher/today/history.json`. It is on a cloud computer, not on yours. To keep it, download it if your
+app offers it, or copy the text: I can show it here in full." A folder under `/tmp`, or one you cannot place,
+always gets "may not be on your computer", never "on a cloud computer". Give the folder by its short name
+(`launcher/`), never a long path. Say it the first time you make a file in a conversation, and again when you hand
+the finished work over. In between, the file's name is enough.
 
 **Every morning, on its own.** Where their app runs scheduled tasks, offer once to set one up: a daily task, before
 noon Pacific, that asks for "today's Product Hunt comments". Set it up only on their yes. Weekends count: launches go

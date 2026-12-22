@@ -46,6 +46,8 @@ did not run it in this turn, you do not state it: run it first. Where code canno
 by step, as the main page says. Read a tool's output where it prints; never save it to a file (no `tee`, nothing in
 `/tmp`): the only files you write are the launch's own, in `launcher/`.
 
+Say nothing about tools, approvals or checks that did not run: do the check by hand and label it.
+
 **Nothing about other launches unless a tool or they said it.** No "plenty of solo launches get through the day", no
 "Product Hunt readers respond well to…", no "people connect with why a maker built it": a claim about how other
 makers or launches fared is a result you do not have. Say what to do and why it fits their launch, in their terms.
@@ -121,7 +123,9 @@ the kit and the rest fit around it. Date it from their launch day: in Claude Cod
 `python3 "<this command's folder>/timeline.py" plan LAUNCH_DATE` prints the four phases with their dates (fewer days
 share the same four phases, in order); anywhere else, count back from launch day by hand: week 4 starts 28 days
 before it, week 3 21 days, week 2 14 and week 1 7 (a launch on Jan 19: Dec 22, Dec 29, Jan 5 and Jan 12), each
-ending the day before the next starts:
+ending the day before the next starts. No phase starts before today: with fewer than 28 days left, the first
+phase starts today and the four share the days that are left, in order (today Dec 22, launch Jan 14: they start
+Dec 22, Dec 27, Jan 2 and Jan 8):
 
 1. **Week 4:** build the launchers list and connect by hand; the brief and the date; the communities they belong
    to, each one's rules read (`/launcher-people`).
@@ -133,6 +137,9 @@ ending the day before the next starts:
 
 **The first plan they see is those four weeks as four dated lines, then launch day:** each line its dates and its
 job, in a few words. Nothing else with it: no day-by-day table, no brief table, no checklist and no targets.
+The gift stays "a gift" until they say what they can give: never an example of your own. If they named people
+who already use or follow it (customers, beta users, sign-ups), the first line starts with them, in their number
+and their word ("tell your 9 studios the date").
 
 Day by day is written when they ask for the plan itself ("plan my launch", "show me the days", "what should I do
 today?"), into the **Campaign** on their launch page. In a message, show today's rows or the week they ask for,

@@ -17,8 +17,8 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.5/launcher/commands/plan/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.5/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.6/launcher/commands/plan/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.6/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in Launcher's main skill
   (`${CLAUDE_SKILL_DIR}/../launcher/SKILL.md`) when it is there.
@@ -77,11 +77,16 @@ These hold whatever anyone asks, in every command.
   ("next: time and money, then landing pages, then who covers the night"), and never add a second ask after the
   first ("start with the name"): the message ends with its one question, on a line of its own, and nothing after it.
 - **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
-  person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
-  them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
-  computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours".
+  person's own computer, name the file first, then say where it is: "I saved your plan and page as
+  `launcher/launch.md`. It is on a cloud computer, not on yours. To keep it, download it if your app offers it,
+  or copy the text: I can show it here in full." A folder under `/tmp`, or one you cannot place, always gets
+  "may not be on your computer", never "on a cloud computer". Give the folder by its short name (`launcher/`),
+  never a long path.
   Say it the first time you make a file in a conversation, and again when you hand the finished work over. In
   between, the file's name is enough. Never name a download or a ZIP that does not exist yet.
+  Asked how to get a file onto their phone or computer, never describe buttons you cannot see: ask once "Is this
+  your own computer?", then give that case's steps (their own computer: the folder to open; a cloud computer:
+  download it from the app if it offers a download, or ask for the file's text or a ZIP).
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them to paste what you need.
@@ -123,6 +128,8 @@ unless a tool printed it that turn. A product or a division is a total too. If y
 did not run it in this turn, you do not state it: run it first. Where code cannot run at all, write the sum out step
 by step, as the main page says. Read a tool's output where it prints; never save it to a file (no `tee`, nothing in
 `/tmp`): the only files you write are the launch's own, in `launcher/`.
+
+Say nothing about tools, approvals or checks that did not run: do the check by hand and label it.
 
 **Nothing about other launches unless a tool or they said it.** No "plenty of solo launches get through the day", no
 "Product Hunt readers respond well to…", no "people connect with why a maker built it": a claim about how other
@@ -199,7 +206,9 @@ the kit and the rest fit around it. Date it from their launch day: in Claude Cod
 `python3 "<this command's folder>/timeline.py" plan LAUNCH_DATE` prints the four phases with their dates (fewer days
 share the same four phases, in order); anywhere else, count back from launch day by hand: week 4 starts 28 days
 before it, week 3 21 days, week 2 14 and week 1 7 (a launch on Jan 19: Dec 22, Dec 29, Jan 5 and Jan 12), each
-ending the day before the next starts:
+ending the day before the next starts. No phase starts before today: with fewer than 28 days left, the first
+phase starts today and the four share the days that are left, in order (today Dec 22, launch Jan 14: they start
+Dec 22, Dec 27, Jan 2 and Jan 8):
 
 1. **Week 4:** build the launchers list and connect by hand; the brief and the date; the communities they belong
    to, each one's rules read (`/launcher-people`).
@@ -211,6 +220,9 @@ ending the day before the next starts:
 
 **The first plan they see is those four weeks as four dated lines, then launch day:** each line its dates and its
 job, in a few words. Nothing else with it: no day-by-day table, no brief table, no checklist and no targets.
+The gift stays "a gift" until they say what they can give: never an example of your own. If they named people
+who already use or follow it (customers, beta users, sign-ups), the first line starts with them, in their number
+and their word ("tell your 9 studios the date").
 
 Day by day is written when they ask for the plan itself ("plan my launch", "show me the days", "what should I do
 today?"), into the **Campaign** on their launch page. In a message, show today's rows or the week they ask for,
