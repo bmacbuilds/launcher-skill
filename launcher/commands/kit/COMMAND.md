@@ -14,11 +14,18 @@ description: >-
 # launch kit
 
 Read the **Brief** in `launcher/launch.md` first. If there is none, write a short one with `/launcher-plan` before
-anything here: every line of the kit comes from the brief and their own pages, never from invention.
+anything here, with no word about the missing file: every line of the kit comes from the brief and their own
+pages, never from invention.
 
 If the **Brief** has no story yet ("What happened that made you build this?"), that is the only question you ask
-before the kit. Then give them the whole kit in one reply, in the order below, then improve any part they point at. End that reply with
-one question only, the tagline to keep first; the landing page address and anything else come one at a time after. Each part says where
+before the kit. Then give them the page and the first comment (parts 1 and 2) in one reply, and nothing else in
+it: it starts with the page, with no opening about their strengths, and has no part of your own (no
+"positioning", no "strategy", no "status", no landing page copy). After the comment come three lines at most:
+what you could not check; the other parts they can ask for (the gallery, the demo script, the likely questions,
+the emails and teasers, and the landing page check); and the one question, the tagline to keep, asked in one line
+without listing the taglines again. Write a part when they ask for it, or all of them when they ask for
+everything, and never again a part they already have unless it changed. Then improve any part they point at. The
+landing page address and anything else come one at a time after. Each part says where
 its facts came from when it is not obvious.
 
 ## 1. The Product Hunt page
@@ -37,8 +44,11 @@ first (`get_launch_context`, its `composer_limits`); otherwise use `<this comman
 
 Give three taglines to choose from, each with its count. **Count before you show:** in Claude Code put the fields
 in `page.json` (the three taglines as a list: `"tagline": ["...", "...", "..."]`), run
-`python3 "<this command's folder>/limits.py" check page.json` and show its table; anywhere else, count
-every character yourself and show the count beside each field. A field over its limit is never shown as done.
+`python3 "<this command's folder>/limits.py" check page.json` and show its table; anywhere else, check by hand:
+add up each word's letters, plus one for every space and every mark. A hand count can be off by one or two, and
+by more in a long field, so show each as "about" ("about 50 of 60", never a bare "50/60"), say "checked by hand"
+once, and keep the field under its limit by at least 3 characters (the name, a tagline) or 30 (the description).
+A field over its limit is never shown as done.
 
 ## 2. The first comment
 
@@ -49,7 +59,9 @@ invent one.
 The maker's first comment (Product Hunt allows 5,000 characters; it is posted and pinned at the top when the launch
 goes live), in their own voice, at most about 150 words: who they are in one line, why they built it
 (a real moment, theirs), what it does today and what it does not do yet, the one thing they want to hear from people,
-and a thank-you. No vote ask, no "support us", no "please upvote".
+and a thank-you. No vote ask, no "support us", no "please upvote". Every sentence is something they told you:
+never a feeling, a motive or a thought they did not give ("I knew how frustrating that was", "I wanted it to be
+affordable").
 
 ## 3. The gallery
 

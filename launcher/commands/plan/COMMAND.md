@@ -119,7 +119,9 @@ and adding makers are changes that wait for their yes (the rule in Launcher's ma
 The outreach is the campaign: the launchers list (`/launcher-people`) starts first and runs every day until launch;
 the kit and the rest fit around it. Date it from their launch day: in Claude Code,
 `python3 "<this command's folder>/timeline.py" plan LAUNCH_DATE` prints the four phases with their dates (fewer days
-share the same four phases, in order); anywhere else, count back from launch day the same way:
+share the same four phases, in order); anywhere else, count back from launch day by hand: week 4 starts 28 days
+before it, week 3 21 days, week 2 14 and week 1 7 (a launch on Jan 19: Dec 22, Dec 29, Jan 5 and Jan 12), each
+ending the day before the next starts:
 
 1. **Week 4:** build the launchers list and connect by hand; the brief and the date; the communities they belong
    to, each one's rules read (`/launcher-people`).
@@ -129,7 +131,12 @@ share the same four phases, in order); anywhere else, count back from launch day
 4. **Week 1:** tell everyone who replied the date and that they would love honest feedback on the day; the ready check
    and the run sheet.
 
-Then write it day by day, one or two actions a day, the most useful first:
+**The first plan they see is those four weeks as four dated lines, then launch day:** each line its dates and its
+job, in a few words. Nothing else with it: no day-by-day table, no brief table, no checklist and no targets.
+
+Day by day is written when they ask for the plan itself ("plan my launch", "show me the days", "what should I do
+today?"), into the **Campaign** on their launch page. In a message, show today's rows or the week they ask for,
+never all of it. One or two actions a day, the most useful first:
 
 | Day | Date | Action | Channels | Status |
 |---|---|---|---|---|
@@ -142,7 +149,8 @@ Then write it day by day, one or two actions a day, the most useful first:
   is done, or you finished it here). You never post, send or schedule anything yourself.
 - **"What should I do today?"** shows today's rows as **Today's actions**, with who on the launchers list is due,
   then the first one ready to start.
-- **Never pad it.** A launch three days out gets three days, with the list built on day one.
+- **Never pad it.** A launch three days out gets three days, with the list built on day one. A day with nothing
+  real to do has no row, and no row says only "engage", "research" or "review".
 - **Daily, while the outreach runs:** a row to comment on that day's live launches in their space; comments on
   older launches are often closed.
 - **A gift that is content** (a video, a page, a guide) gets rows of its own to write, record and build it, each
@@ -220,11 +228,14 @@ unknown:
 
 Write the brief into the **Brief** section of `launcher/launch.md`, the campaign table into **Campaign** (update a
 row's status whenever they tell you), and each choice they make (the date, the time, who launches, a spend) into
-**Decisions** with its date and why. The first time, show the whole plan as one page: the date and why, the first
-launchers, the four weeks dated, the name and tagline if they have them, and the budget plan. After that, only what changed.
+**Decisions** with its date and why. The first time, show it short: the date and what it means for them, the four
+weeks as four dated lines, and the first launchers if there are any. Name the rest in one line for them to ask
+for (the days, the budget, the run sheet, the three gaps). After that, only what changed.
 
 ## Never
 
 - Never promise a rank, a number of upvotes or a result.
+- Never set a target, a goal or a budget they did not give: until they say, what success means and what they can
+  spend are "not set".
 - Never put a person's contact details in the launch page.
 - Never write a plan that depends on asking anyone for a vote.

@@ -1,21 +1,22 @@
 # Launcher
 
-**Your Product Hunt launch team, weeks before launch day: the launchers to know, the plan and the page, each on your yes.** Free and open source, for Claude and ChatGPT. Version 0.7.4.
+**Your Product Hunt launch team, weeks before launch day: the launchers to know, the plan and the page, each on your yes.** Free and open source, for Claude and ChatGPT. Version 0.7.5.
 
 ## Use it right here
 
 Paste this link into Claude or ChatGPT, then pick one, or say what you want in your own words:
 
 1. **Find Product Hunt launchers to connect with.**
-2. **Plan my Product Hunt launch.**
-3. **Write my Product Hunt page.**
-4. **Show me what Launcher can do.**
+2. **Comment on today's Product Hunt launches.**
+3. **Plan my Product Hunt launch.**
+4. **Write my Product Hunt page.**
+5. **Show me what Launcher can do.**
 
 It works best with Product Hunt's own connector (free, no key): `https://mcp.producthunt.com/mcp`.
 [How to connect it](MORE.md#connect-product-hunt).
 
 Launcher's instructions are one plain text file, if you want to read them first:
-https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.4/launcher/SKILL.md
+https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.5/launcher/SKILL.md
 
 No sign-up, no install and nothing sent to us.
 

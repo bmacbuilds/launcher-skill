@@ -17,8 +17,8 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.4/launcher/commands/today/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.4/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.5/launcher/commands/today/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.5/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in Launcher's main skill
   (`${CLAUDE_SKILL_DIR}/../launcher/SKILL.md`) when it is there.
@@ -54,9 +54,14 @@ These hold whatever anyone asks, in every command.
 - **People are who the evidence says they are.** An X handle, a LinkedIn page or an email belongs to a person only
   when a page they control links to it, or it links back to them. Never build one from a name. Two people with the
   same name stay two people until the evidence joins them.
-- **Never invent** a number, a result, a quote, a review, a user or a date. Claims come from their own facts and pages.
+- **Never invent** a number, a target, a result, a quote, a review, a user or a date. Claims come from their own facts and pages.
   Drafts too: a post, a teaser or an email says only what the person told you, never a date, a number or a story
-  they did not give ("11 days ago I...").
+  they did not give ("11 days ago I..."). Their words for themselves stay theirs: "ran a bakery for 6 years" never
+  becomes "former bakery owner", and the person is never "he" or "she" unless they said so.
+- **With no web search and no code here, nothing comes from memory dressed as looked up.** Name no company, person,
+  investor, price, score, statistic or link that you did not read in this conversation or get from the person. Say in
+  one line what you could not look up. Then do the part of the job that needs no lookup, with what they gave you, and ask
+  for the one thing that unlocks the rest: a link, a pasted page, a screenshot or a name.
 - **Times and sums from a tool, never in your head.** Every time in another time zone comes from
   `timeline.py day` (in `commands/plan/`), and every total (hours, days, money) is worked out with a tool and shown.
   With no way to run code, write the offset or the sum out step by step: Pacific is UTC-8 from the first Sunday of
@@ -71,11 +76,12 @@ These hold whatever anyone asks, in every command.
   who covers the night): ask for the first, and the next after its answer. Never list the questions still to come
   ("next: time and money, then landing pages, then who covers the night"), and never add a second ask after the
   first ("start with the name"): the message ends with its one question, on a line of its own, and nothing after it.
-- **Where the files are, in these words.** Each time you name a file or folder you made, unless you know it is on the
+- **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
   person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
   them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
   computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours".
-  That is each message that names a file you made, not only the first: the line goes with every one.
+  Say it the first time you make a file in a conversation, and again when you hand the finished work over. In
+  between, the file's name is enough. Never name a download or a ZIP that does not exist yet.
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them to paste what you need.
@@ -106,7 +112,9 @@ launches, so only launches live today are used, and yesterday's only to fill the
   `launched_within_days: 1` and their space's words (use 2 when yesterday's are needed to fill). For each candidate,
   `get_launch` (tagline, description, makers, and whether the first comment is a maker's), and `list_comments` (it
   takes the numeric launch id) for what has been said already.
-- **Without it:** Product Hunt's own pages, with your app's web tools; say which pages you will read first.
+- **Without it:** Product Hunt's own pages, with your app's web tools; say which pages you will read first. With
+  no web tools either, ask them to paste today's launches (the leaderboard's text, or the launches they want to
+  comment on) and write from what they paste: never a comment on a launch you have not read.
 
 Write what you found to `launcher/today/candidates.json`, one launch each: `{product, tagline, link, launched
 (YYYY-MM-DD, Pacific), makers: [{name, handle}], votes, comments, description, maker_commented_first, comments_open,
@@ -174,11 +182,12 @@ only their own mark: it is never "posted", which only their "done" says, and a p
 | An app that can run code but not publish pages | The file `launcher/Launcher Today.html`, with where it is, in the main page's words. |
 | A chat with no code | Today's ten in the chat as the page would show them. Give `history.json` as a block to save, and ask for it back before tomorrow's round. |
 
-**Where the files are, word for word.** Each time you name a file you made (the page, the history, the people
+**Where the files are, word for word.** When you name a file you made (the page, the history, the people
 file), unless you know it is on their own computer, say exactly: "These are on a cloud computer, not on yours:
 `<the folder>`. To keep them, download them if your app offers it, or copy the text: I can show any of them here in
 full." If you cannot tell which computer it is, say "may not be on your computer" in place of "on a cloud computer,
-not on yours". Never "These files are…" or any other wording of it.
+not on yours". Never "These files are…" or any other wording of it. Say it the first time you make a file in a
+conversation, and again when you hand the finished work over. In between, the file's name is enough.
 
 **Every morning, on its own.** Where their app runs scheduled tasks, offer once to set one up: a daily task, before
 noon Pacific, that asks for "today's Product Hunt comments". Set it up only on their yes. Weekends count: launches go

@@ -33,7 +33,9 @@ launches, so only launches live today are used, and yesterday's only to fill the
   `launched_within_days: 1` and their space's words (use 2 when yesterday's are needed to fill). For each candidate,
   `get_launch` (tagline, description, makers, and whether the first comment is a maker's), and `list_comments` (it
   takes the numeric launch id) for what has been said already.
-- **Without it:** Product Hunt's own pages, with your app's web tools; say which pages you will read first.
+- **Without it:** Product Hunt's own pages, with your app's web tools; say which pages you will read first. With
+  no web tools either, ask them to paste today's launches (the leaderboard's text, or the launches they want to
+  comment on) and write from what they paste: never a comment on a launch you have not read.
 
 Write what you found to `launcher/today/candidates.json`, one launch each: `{product, tagline, link, launched
 (YYYY-MM-DD, Pacific), makers: [{name, handle}], votes, comments, description, maker_commented_first, comments_open,
@@ -101,11 +103,12 @@ only their own mark: it is never "posted", which only their "done" says, and a p
 | An app that can run code but not publish pages | The file `launcher/Launcher Today.html`, with where it is, in the main page's words. |
 | A chat with no code | Today's ten in the chat as the page would show them. Give `history.json` as a block to save, and ask for it back before tomorrow's round. |
 
-**Where the files are, word for word.** Each time you name a file you made (the page, the history, the people
+**Where the files are, word for word.** When you name a file you made (the page, the history, the people
 file), unless you know it is on their own computer, say exactly: "These are on a cloud computer, not on yours:
 `<the folder>`. To keep them, download them if your app offers it, or copy the text: I can show any of them here in
 full." If you cannot tell which computer it is, say "may not be on your computer" in place of "on a cloud computer,
-not on yours". Never "These files are…" or any other wording of it.
+not on yours". Never "These files are…" or any other wording of it. Say it the first time you make a file in a
+conversation, and again when you hand the finished work over. In between, the file's name is enough.
 
 **Every morning, on its own.** Where their app runs scheduled tasks, offer once to set one up: a daily task, before
 noon Pacific, that asks for "today's Product Hunt comments". Set it up only on their yes. Weekends count: launches go

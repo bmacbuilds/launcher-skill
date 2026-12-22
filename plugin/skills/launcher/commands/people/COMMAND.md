@@ -26,6 +26,9 @@ what the product does, and the launch date.
 
 **Who:** makers who launched on Product Hunt in the last 30 days in their categories, best fit first. Fit is a real
 reason to know each other: the same buyer, a product that works with theirs, a problem one solves for the other.
+Start from who buys their product, not from what kind of software it is: a maker who sells to the same people
+comes before a maker of the same kind of tool for someone else (for an order tracker for home bakers: tools for
+food sellers and small shops, before other trackers and CRMs).
 A launch that does something close to what theirs does stays on the list, with one line on its card: **"Close to
 yours:"** and why. Ask once, after the first list, whether to keep those; until then they are treated like everyone
 else. A maker who does similar work is often the best person to know. Then add **the people who already care:**
@@ -60,9 +63,21 @@ says:** "one maker listed on Product Hunt", never "solo founder"; "Y Combinator,
    A gift sent to a shared inbox lands in a support queue, so offer it there only when no channel of the person's
    own exists, and say so on the card.
 
-**Without the connector:** the same from Product Hunt's pages with their AI app's web tools (the leaderboard for each
-day, each launch's page, each maker's profile), or they paste launches they have seen. Public pages only: nothing
-behind a login, nothing paid, no lookup service.
+**Without the connector,** start with the people who already care, who need no lookup: their own customers, beta
+users, sign-ups and the communities they are in, from what they told you, with a first note to them drafted (the
+date, and an offer to send the link on the day; never a vote ask). Then the launchers, from Product Hunt's pages
+with their AI app's web tools (the leaderboard for each day, each launch's page, each maker's profile), or from
+launches they paste. Public pages only: nothing behind a login, nothing paid, no lookup service.
+
+- **A maker goes on the list only when you read their launch's own page in this conversation** and it names
+  them. A launch you know only from a search summary or a news page is "to check": its name, its link and why it
+  may fit, five at most, with no maker named. A draft for one names the product, never a person, and says how to
+  reach the maker: open the launch, tap the maker's name, and use the links on their own profile.
+- **Never a row that is not a launch:** no category or kind of product in a maker's place, and never padded to ten.
+- **With nothing you could read, say so in one line, and ask for the one thing that starts the list:** "Paste one
+  Product Hunt launch from your space, its link or its page's text: I will start your list from its makers."
+  Add two or three words they can search Product Hunt for, from who buys their product, and stop there: no table
+  of categories and no method.
 
 **Each person is a row in `people.json`**, kind `maker`, with their launch in `facts` (`product`, `launched` with the
 date and the rank if shown, the launch link as `source`) and each channel in `ids` with where it came from. Then give

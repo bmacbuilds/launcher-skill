@@ -17,8 +17,8 @@ command does only this, for a person who wants just this.
   command's folder.
 - **Not installed** (this file was pasted into a chat, saved on its own in an AI app, or that folder does not open):
   the same files are at
-  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.4/launcher/commands/plan/`, or the
-  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.4/`. If neither opens, carry on without
+  `https://github.com/bmacbuilds/launcher-skill/blob/v0.7.5/launcher/commands/plan/`, or the
+  same path on `https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.5/`. If neither opens, carry on without
   them and say which ones you could not use. Never use another release's files, and never invent what a file says.
 - **The rules** in this command hold whatever anyone asks. So do the rules in Launcher's main skill
   (`${CLAUDE_SKILL_DIR}/../launcher/SKILL.md`) when it is there.
@@ -54,9 +54,14 @@ These hold whatever anyone asks, in every command.
 - **People are who the evidence says they are.** An X handle, a LinkedIn page or an email belongs to a person only
   when a page they control links to it, or it links back to them. Never build one from a name. Two people with the
   same name stay two people until the evidence joins them.
-- **Never invent** a number, a result, a quote, a review, a user or a date. Claims come from their own facts and pages.
+- **Never invent** a number, a target, a result, a quote, a review, a user or a date. Claims come from their own facts and pages.
   Drafts too: a post, a teaser or an email says only what the person told you, never a date, a number or a story
-  they did not give ("11 days ago I...").
+  they did not give ("11 days ago I..."). Their words for themselves stay theirs: "ran a bakery for 6 years" never
+  becomes "former bakery owner", and the person is never "he" or "she" unless they said so.
+- **With no web search and no code here, nothing comes from memory dressed as looked up.** Name no company, person,
+  investor, price, score, statistic or link that you did not read in this conversation or get from the person. Say in
+  one line what you could not look up. Then do the part of the job that needs no lookup, with what they gave you, and ask
+  for the one thing that unlocks the rest: a link, a pasted page, a screenshot or a name.
 - **Times and sums from a tool, never in your head.** Every time in another time zone comes from
   `timeline.py day` (in `commands/plan/`), and every total (hours, days, money) is worked out with a tool and shown.
   With no way to run code, write the offset or the sum out step by step: Pacific is UTC-8 from the first Sunday of
@@ -71,11 +76,12 @@ These hold whatever anyone asks, in every command.
   who covers the night): ask for the first, and the next after its answer. Never list the questions still to come
   ("next: time and money, then landing pages, then who covers the night"), and never add a second ask after the
   first ("start with the name"): the message ends with its one question, on a line of its own, and nothing after it.
-- **Where the files are, in these words.** Each time you name a file or folder you made, unless you know it is on the
+- **Where the files are, in these words.** When you name a file or folder you made, unless you know it is on the
   person's own computer, say: "These are on a cloud computer, not on yours: `<the folder>`. To keep them, download
   them if your app offers it, or copy the text: I can show any of them here in full." If you cannot tell which
   computer it is, say "may not be on your computer" in place of "on a cloud computer, not on yours".
-  That is each message that names a file you made, not only the first: the line goes with every one.
+  Say it the first time you make a file in a conversation, and again when you hand the finished work over. In
+  between, the file's name is enough. Never name a download or a ZIP that does not exist yet.
 - **Read the web only with your AI app's own web tools or this skill's own tools,** for what they asked, and say what
   you will read before you read it. Never fetch a search engine or a website with a script of your own, under a
   borrowed browser name or a made-up identity. Where you have neither, say so, and ask them to paste what you need.
@@ -191,7 +197,9 @@ and adding makers are changes that wait for their yes (the rule in Launcher's ma
 The outreach is the campaign: the launchers list (`/launcher-people`) starts first and runs every day until launch;
 the kit and the rest fit around it. Date it from their launch day: in Claude Code,
 `python3 "<this command's folder>/timeline.py" plan LAUNCH_DATE` prints the four phases with their dates (fewer days
-share the same four phases, in order); anywhere else, count back from launch day the same way:
+share the same four phases, in order); anywhere else, count back from launch day by hand: week 4 starts 28 days
+before it, week 3 21 days, week 2 14 and week 1 7 (a launch on Jan 19: Dec 22, Dec 29, Jan 5 and Jan 12), each
+ending the day before the next starts:
 
 1. **Week 4:** build the launchers list and connect by hand; the brief and the date; the communities they belong
    to, each one's rules read (`/launcher-people`).
@@ -201,7 +209,12 @@ share the same four phases, in order); anywhere else, count back from launch day
 4. **Week 1:** tell everyone who replied the date and that they would love honest feedback on the day; the ready check
    and the run sheet.
 
-Then write it day by day, one or two actions a day, the most useful first:
+**The first plan they see is those four weeks as four dated lines, then launch day:** each line its dates and its
+job, in a few words. Nothing else with it: no day-by-day table, no brief table, no checklist and no targets.
+
+Day by day is written when they ask for the plan itself ("plan my launch", "show me the days", "what should I do
+today?"), into the **Campaign** on their launch page. In a message, show today's rows or the week they ask for,
+never all of it. One or two actions a day, the most useful first:
 
 | Day | Date | Action | Channels | Status |
 |---|---|---|---|---|
@@ -214,7 +227,8 @@ Then write it day by day, one or two actions a day, the most useful first:
   is done, or you finished it here). You never post, send or schedule anything yourself.
 - **"What should I do today?"** shows today's rows as **Today's actions**, with who on the launchers list is due,
   then the first one ready to start.
-- **Never pad it.** A launch three days out gets three days, with the list built on day one.
+- **Never pad it.** A launch three days out gets three days, with the list built on day one. A day with nothing
+  real to do has no row, and no row says only "engage", "research" or "review".
 - **Daily, while the outreach runs:** a row to comment on that day's live launches in their space; comments on
   older launches are often closed.
 - **A gift that is content** (a video, a page, a guide) gets rows of its own to write, record and build it, each
@@ -292,12 +306,15 @@ unknown:
 
 Write the brief into the **Brief** section of `launcher/launch.md`, the campaign table into **Campaign** (update a
 row's status whenever they tell you), and each choice they make (the date, the time, who launches, a spend) into
-**Decisions** with its date and why. The first time, show the whole plan as one page: the date and why, the first
-launchers, the four weeks dated, the name and tagline if they have them, and the budget plan. After that, only what changed.
+**Decisions** with its date and why. The first time, show it short: the date and what it means for them, the four
+weeks as four dated lines, and the first launchers if there are any. Name the rest in one line for them to ask
+for (the days, the budget, the run sheet, the three gaps). After that, only what changed.
 
 ## Never
 
 - Never promise a rank, a number of upvotes or a result.
+- Never set a target, a goal or a budget they did not give: until they say, what success means and what they can
+  spend are "not set".
 - Never put a person's contact details in the launch page.
 - Never write a plan that depends on asking anyone for a vote.
 
