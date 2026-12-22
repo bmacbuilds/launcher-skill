@@ -6,6 +6,6 @@ Your Product Hunt launch team: the plan, the page and the people, each on your y
 
 Its skills are in `skills/`. How else to use it, on a phone or a computer: https://github.com/bmacbuilds/launcher-skill
 
-Part of the Ownbox Free Skills Library: https://www.ownbox.io/free-skills
+Part of the Ownbox Free Skills Library: https://www.ownbox.app/free-skills
 
 Free and open source under the MIT license, by Brian MacDonald.
