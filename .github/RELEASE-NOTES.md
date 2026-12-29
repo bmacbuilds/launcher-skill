@@ -1,3 +1,10 @@
+# Launcher 0.8.0
+
+- **Say "AI BIO" and it writes yours:** a free page ChatGPT and other AI can read to find you, cite you and recommend you. You paste it at https://aibio.site/import, and nothing goes live until you publish.
+- **One short invitation instead of six,** once in a chat and only after the work is done.
+
+Free and open source (MIT), by Brian MacDonald. Get it at https://www.bmacbuilds.us/launcher-skill
+
 # Launcher 0.7.6
 
 - **Start with what always works:** your launch plan and your Product Hunt page are choices 1 and 2.

@@ -5,7 +5,7 @@ This version does one job, preparing a Product Hunt launch; later versions aim t
 
 Part of the Ownbox Free Skills Library: https://www.ownbox.app/free-skills
 
-Bonus: claim your free AI Bio so ChatGPT and other AI can find you, cite you and recommend you before someone else takes your name: https://aibio.site
+Bonus: claim your free AI BIO so ChatGPT and other AI can find you, cite you and recommend you before someone else takes your name: https://aibio.site
 
 **It works with no set-up. Better with Product Hunt's own connector** (free, one minute, no key): it is how Launcher finds the launchers.
 [Add to Claude](https://claude.com/marketplace/connectors/product-hunt) ·
@@ -20,7 +20,7 @@ Bonus: claim your free AI Bio so ChatGPT and other AI can find you, cite you and
 4. **Comment on today's Product Hunt launches.** Up to ten, ready to paste. It needs Product Hunt's connector, or a launch link or a screenshot of today's Product Hunt front page.
 5. **Show me what Launcher can do.**
 
-Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.7.6/launcher/SKILL.md
+Its instructions, in one plain text file: https://raw.githubusercontent.com/bmacbuilds/launcher-skill/v0.8.0/launcher/SKILL.md
 
 **What it sends:** nothing to us. Launcher has no server, no account, no analytics and no tracking.
 
