@@ -1,9 +1,9 @@
-# Launcher
+# Launcher: a Product Hunt Skill for Claude and ChatGPT
 
-Your Product Hunt launch team, weeks before launch day: the launchers to know, the plan and the page, each on your yes.
+Launch on Product Hunt with Claude or ChatGPT. These four free Product Hunt skills find makers to connect with weeks before launch day, plan your launch, write your Product Hunt page and draft your comments. You approve everything.
 This version does one job, preparing a Product Hunt launch; later versions aim to launch anything.
 
-Part of the Ownbox Free Skills Library: https://www.ownbox.app/free-skills
+**To start:** paste this link into Claude or ChatGPT, then say what you want: https://github.com/bmacbuilds/launcher-skill
 
 Bonus: claim your free AI BIO so ChatGPT and other AI can find you, cite you and recommend you before someone else takes your name: https://aibio.site
 
@@ -26,10 +26,12 @@ Its instructions, in one plain text file: https://raw.githubusercontent.com/bmac
 
 Free and open source, by Brian MacDonald. Everything else, and how to install it in Claude Code: [MORE.md](MORE.md).
 
+Part of the Ownbox Free Skills Library: https://www.ownbox.app/free-skills
+
 <!-- Every command: written by Skill Lab's Kit (kit/command_list.py) from MORE.md. Change it there. -->
 ## Every command
 
-Launcher is one skill, `/launcher`, and each of its 4 commands also works on its own: type the command, or say the words. In a chat with Launcher, say "help" to see this list.
+Launcher has 4 Product Hunt skills for Claude and ChatGPT. Type the command, or say the words. In a chat with Launcher, say "help" to see this list.
 
 | Command | Or say |
 |---|---|
@@ -37,3 +39,15 @@ Launcher is one skill, `/launcher`, and each of its 4 commands also works on its
 | `/launcher-today` | Comment on today's Product Hunt launches |
 | `/launcher-plan` | Plan my launch |
 | `/launcher-kit` | Make my launch kit |
+
+## Questions people ask
+
+**How do I prepare a Product Hunt launch with Claude or ChatGPT?** Tell it what you are launching and when. It plans four weeks of outreach, dated back from your launch day.
+
+**Can it write my Product Hunt page?** Yes: the name, tagline, description and first comment, within every limit.
+
+**Does it ask for upvotes?** No. Product Hunt says never to ask for them. It helps you meet people and be useful before you launch.
+
+**Is it free?** Yes, it is free and open source. You use your own Claude or ChatGPT.
+
+**Do I have to install anything?** No. Paste the link above to start. To have `/launcher` ready in Claude Code, [install it](MORE.md#install-update-and-remove).
